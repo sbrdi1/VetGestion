@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iniciar sesión · VetGestión</title>
+    {% load static %}
+    <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
+    <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/vetgestion.css' %}">
+</head>
+<body class="pantalla-acceso d-flex align-items-center justify-content-center p-3">
+<div class="tarjeta tarjeta-acceso p-4 p-md-5">
+    <div class="text-center mb-4">
+        <div class="marca text-primary">VetGestión</div>
+        <p class="text-secondary mb-0">Sistema de gestión de la Clínica Veterinaria 5 de Abril</p>
+    </div>
+
+    {% if form.errors %}
+        <div class="alert alert-danger py-2" role="alert">
+            Usuario o contraseña incorrectos. Intente nuevamente.
+        </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label" for="id_username">Usuario</label>
+            <input type="text" name="username" id="id_username" class="form-control" autofocus
+                   placeholder="admin, recepcion o veterinario" required>
+        </div>
+        <div class="mb-4">
+            <label class="form-label" for="id_password">Contraseña</label>
+            <input type="password" name="password" id="id_password" class="form-control"
+                   placeholder="••••••••" required>
+        </div>
+        <button class="btn btn-primario w-100" type="submit">Ingresar al sistema</button>
+    </form>
+
+    {% if mostrar_demo %}<div class="mt-4 p-3 rounded" style="background-color:#f4f7fa">
+        <div class="small fw-semibold mb-2">Cuentas de demostración</div>
+        <div class="small text-secondary">recepcion / Recepcion2026*</div>
+        <div class="small text-secondary">veterinario / Veterinario2026*</div>
+        <div class="small text-secondary">admin / Admin2026*</div>
+    </div>{% endif %}
+</div>
+</body>
+</html>

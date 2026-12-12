@@ -1,0 +1,45 @@
+﻿@startuml secuencia_agendar_cita
+' Figura 2. Secuencia principal para agendar una cita.
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam ParticipantBorderColor #2E7D32
+skinparam ParticipantBackgroundColor #E8F5E9
+skinparam ActorBorderColor #1565C0
+skinparam ActorBackgroundColor #E3F2FD
+skinparam DatabaseBorderColor #6A1B9A
+skinparam DatabaseBackgroundColor #F3E5F5
+
+actor "Recepcion" as Recepcion
+participant "Vistas y formularios\n(agenda/nueva)" as Vista
+participant "Servicio de agenda" as Servicio
+database "PostgreSQL\n(sp_registrar_cita)" as PG
+participant "Disparador de bitacora\n(auditoria_cita)" as Trigger
+database "Bitacora" as Bita
+
+Recepcion -> Vista : Completa formulario y envia
+activate Vista
+Vista -> Vista : Valida campos del formulario
+Vista -> Servicio : registrar_cita(fecha, hora, mascota, profesional, motivo)
+activate Servicio
+Servicio -> PG : SELECT sp_registrar_cita(...)
+activate PG
+alt Horario disponible
+  PG -> PG : INSERT en cita
+  PG -> Trigger : Disparador AFTER INSERT OR UPDATE OR DELETE
+  activate Trigger
+  Trigger -> Bita : INSERT con usuario de sesion
+  Bita -->> Trigger : ok
+  deactivate Trigger
+  PG -->> Servicio : id_cita generado
+  Servicio -->> Vista : id_cita
+  Vista -->> Recepcion : Confirmacion y enlace a la ficha
+else Choque de horario o mascota inactiva
+  PG -->> Servicio : Excepcion de negocio
+  deactivate PG
+  deactivate Servicio
+  deactivate Vista
+  Servicio -->> Vista : ErrorNegocio(mensaje)
+  Vista -->> Recepcion : Mensaje en el formulario
+end
+deactivate Vista
+@enduml

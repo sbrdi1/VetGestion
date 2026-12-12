@@ -1,0 +1,37 @@
+{
+  "fecha_utc": "2026-12-12T00:17:27.805158+00:00",
+  "base_instalacion": "vetgestion_es4_instalacion_tz_20261211",
+  "base_restauracion": "vetgestion_es4_restauracion_tz_20261211",
+  "operaciones": [
+    {
+      "nombre": "inicializacion_produccion",
+      "exit_code": 0,
+      "salida": "Operations to perform:\n  Apply all migrations: admin, auth, contenttypes, sessions, vetgestion\nRunning migrations:\n  Applying contenttypes.0001_initial... OK\n  Applying contenttypes.0002_remove_content_type_name... OK\n  Applying auth.0001_initial... OK\n  Applying auth.0002_alter_permission_name_max_length... OK\n  Applying auth.0003_alter_user_email_max_length... OK\n  Applying auth.0004_alter_user_username_opts... OK\n  Applying auth.0005_alter_user_last_login_null... OK\n  Applying auth.0006_require_contenttypes_0002... OK\n  Applying auth.0007_alter_validators_add_error_messages... OK\n  Applying auth.0008_alter_user_username_max_length... OK\n  Applying auth.0009_alter_user_last_name_max_length... OK\n  Applying auth.0010_alter_group_name_max_length... OK\n  Applying auth.0011_update_proxy_permissions... OK\n  Applying auth.0012_alter_user_first_name_max_length... OK\n  Applying vetgestion.0001_initial... FAKED\n  Applying admin.0001_initial... OK\n  Applying admin.0002_logentry_remove_auto_add... OK\n  Applying admin.0003_logentry_add_action_flag_choices... OK\n  Applying sessions.0001_initial... OK\n  Applying vetgestion.0002_integridad_agenda... OK\n  Applying vetgestion.0003_fecha_clinica... OK\nBase inicializada sin eliminar objetos preexistentes.\n"
+    }
+  ],
+  "rechaza_reinicializacion": true,
+  "conteos_iniciales": {
+    "rol": 3,
+    "estado_cita": 6,
+    "especie": 5,
+    "usuario": 0,
+    "propietario": 0,
+    "mascota": 0,
+    "cita": 0,
+    "usuario_groups": 0,
+    "usuario_user_permissions": 0
+  },
+  "restauracion_catalogos": true,
+  "restauracion_sin_usuarios_demo": true,
+  "triggers_restaurados": 3,
+  "migraciones_restauradas": [
+    "0001_initial",
+    "0002_integridad_agenda",
+    "0003_fecha_clinica"
+  ],
+  "login_produccion": {
+    "exit_code": 0,
+    "salida": "Login produccion sin credenciales demo: OK\n"
+  },
+  "aprobado": true
+}

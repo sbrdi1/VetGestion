@@ -1,0 +1,40 @@
+@startuml casos_de_uso_sprint1
+' Figura 6. Casos de uso incluidos en el Sprint 1.
+skinparam shadowing false
+skinparam packageStyle rectangle
+left to right direction
+
+actor Usuario
+
+rectangle "VetGestion" {
+  usecase "Iniciar sesion" as UC1
+  usecase "Cerrar sesion" as UC2
+  usecase "Registrar propietario" as UC3
+  usecase "Buscar propietarios" as UC4
+  usecase "Registrar mascota" as UC5
+  usecase "Buscar mascotas" as UC6
+  usecase "Ver ficha clinica" as UC7
+}
+
+Usuario --> UC1
+Usuario --> UC2
+Usuario --> UC3
+Usuario --> UC4
+Usuario --> UC5
+Usuario --> UC6
+Usuario --> UC7
+
+note bottom of UC3
+  Validacion de RUT
+  y datos de contacto.
+end note
+note bottom of UC5
+  La mascota queda
+  asociada al propietario.
+end note
+note bottom of UC7
+  Muestra datos, queryset
+  de atenciones, vacunas
+  e historial.
+end note
+@enduml

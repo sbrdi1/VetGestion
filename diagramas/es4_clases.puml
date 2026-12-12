@@ -1,0 +1,126 @@
+@startuml
+hide circle
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+class Rol {
+  +id : BigAutoField
+  +nombre : CharField
+  +descripcion : CharField
+}
+class Usuario {
+  +id : BigAutoField
+  +password : CharField
+  +last_login : DateTimeField
+  +is_superuser : BooleanField
+  +username : CharField
+  +first_name : CharField
+  +last_name : CharField
+  +email : CharField
+  +is_staff : BooleanField
+  +is_active : BooleanField
+  +date_joined : DateTimeField
+  +telefono : CharField
+  +rol : Rol
+}
+class Especialidad {
+  +id : BigAutoField
+  +nombre : CharField
+  +descripcion : CharField
+}
+class Propietario {
+  +id : BigAutoField
+  +nombre : CharField
+  +apellido : CharField
+  +rut : CharField
+  +telefono : CharField
+  +email : CharField
+  +direccion : CharField
+  +creado_en : DateTimeField
+}
+class Especie {
+  +id : BigAutoField
+  +nombre : CharField
+}
+class Mascota {
+  +id : BigAutoField
+  +nombre : CharField
+  +especie : Especie
+  +raza : CharField
+  +fecha_nacimiento : DateField
+  +sexo : CharField
+  +color : CharField
+  +microchip : CharField
+  +peso_kg : DecimalField
+  +propietario : Propietario
+  +activo : BooleanField
+}
+class EstadoCita {
+  +id : BigAutoField
+  +nombre : CharField
+  +color : CharField
+}
+class Profesional {
+  +id : BigAutoField
+  +usuario : Usuario
+  +nombre : CharField
+  +apellido : CharField
+  +especialidad : Especialidad
+  +telefono : CharField
+  +activo : BooleanField
+}
+class Cita {
+  +id : BigAutoField
+  +mascota : Mascota
+  +profesional : Profesional
+  +fecha : DateField
+  +hora : TimeField
+  +duracion_min : PositiveSmallIntegerField
+  +motivo : CharField
+  +estado : EstadoCita
+  +observaciones : TextField
+  +creado_en : DateTimeField
+}
+class Atencion {
+  +id : BigAutoField
+  +mascota : Mascota
+  +profesional : Profesional
+  +cita : Cita
+  +fecha : DateField
+  +diagnostico : CharField
+  +tratamiento : TextField
+  +observaciones : TextField
+}
+class Vacuna {
+  +id : BigAutoField
+  +mascota : Mascota
+  +profesional : Profesional
+  +nombre : CharField
+  +fecha_aplicacion : DateField
+  +proxima_dosis : DateField
+  +lote : CharField
+}
+class Bitacora {
+  +id : BigAutoField
+  +usuario : Usuario
+  +accion : CharField
+  +entidad : CharField
+  +entidad_id : IntegerField
+  +detalle : CharField
+  +fecha : DateTimeField
+}
+Rol "1" -- "0..*" Usuario : rol
+Especie "1" -- "0..*" Mascota : especie
+Propietario "1" -- "0..*" Mascota : propietario
+Usuario "0..1" -- "0..1" Profesional : usuario
+Especialidad "0..1" -- "0..*" Profesional : especialidad
+Mascota "1" -- "0..*" Cita : mascota
+Profesional "1" -- "0..*" Cita : profesional
+EstadoCita "1" -- "0..*" Cita : estado
+Mascota "1" -- "0..*" Atencion : mascota
+Profesional "1" -- "0..*" Atencion : profesional
+Cita "0..1" -- "0..*" Atencion : cita
+Mascota "1" -- "0..*" Vacuna : mascota
+Profesional "1" -- "0..*" Vacuna : profesional
+Usuario "0..1" -- "0..*" Bitacora : usuario
+note bottom of Usuario : Hereda AbstractUser; autenticación Django y rol de negocio.
+@enduml

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block titulo %}Ficha de {{ mascota.nombre }} · VetGestión{% endblock %}
+{% block contenido %}
+
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+    <div>
+        <p class="migas mb-1"><a href="{% url 'mascotas' %}" class="text-decoration-none">Volver a mascotas</a></p>
+        <h1 class="h3 mb-1">{{ mascota.nombre }}</h1>
+        <p class="migas mb-0">
+            {{ mascota.especie.nombre }} · {{ mascota.raza|default:"raza no informada" }} ·
+            {{ mascota.edad_legible }} · {{ mascota.sexo }}
+        </p>
+    </div>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-secondary" href="{% url 'mascota_editar' mascota.id %}">Editar ficha</a>
+        {% if es_veterinario or es_admin %}
+            <a class="btn btn-acento" href="{% url 'vacuna_crear' mascota.id %}">+ Vacuna</a>
+            <a class="btn btn-primario" href="{% url 'atencion_crear' mascota.id %}">+ Registrar atención</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-4">
+        <div class="tarjeta p-3 mb-3">
+            <h2 class="h6 mb-3">Datos de la mascota</h2>
+            <dl class="row mb-0 small">
+                <dt class="col-5 text-secondary">Propietario</dt>
+                <dd class="col-7">{{ mascota.propietario }}</dd>
+                <dt class="col-5 text-secondary">Teléfono</dt>
+                <dd class="col-7">{{ mascota.propietario.telefono }}</dd>
+                <dt class="col-5 text-secondary">Peso</dt>
+                <dd class="col-7">{% if mascota.peso_kg %}{{ mascota.peso_kg }} kg{% else %}—{% endif %}</dd>
+                <dt class="col-5 text-secondary">Color</dt>
+                <dd class="col-7">{{ mascota.color|default:"—" }}</dd>
+                <dt class="col-5 text-secondary">Microchip</dt>
+                <dd class="col-7">{{ mascota.microchip|default:"—" }}</dd>
+                <dt class="col-5 text-secondary">Nacimiento</dt>
+                <dd class="col-7">{{ mascota.fecha_nacimiento|date:"d/m/Y"|default:"—" }}</dd>
+            </dl>
+        </div>
+
+        <div class="tarjeta p-3 mb-3">
+            <h2 class="h6 mb-3">Citas de la mascota</h2>
+            {% for cita in citas %}
+                <div class="d-flex justify-content-between border-bottom py-1 small">
+                    <span>{{ cita.fecha|date:"d/m/Y" }} · {{ cita.hora|time:"H:i" }}</span>
+                    <span class="badge text-bg-{{ cita.estado.color }}">{{ cita.estado.nombre }}</span>
+                </div>
+            {% empty %}
+                <p class="small text-secondary mb-0">Sin citas registradas.</p>
+            {% endfor %}
+        </div>
+
+        <div class="tarjeta p-3">
+            <h2 class="h6 mb-3">Vacunas aplicadas</h2>
+            {% for vacuna in vacunas %}
+                <div class="d-flex justify-content-between border-bottom py-1 small">
+                    <span>{{ vacuna.nombre }}</span>
+                    <span class="text-secondary">
+                        {{ vacuna.fecha_aplicacion|date:"d/m/Y" }}
+                        {% if vacuna.proxima_dosis %}→ {{ vacuna.proxima_dosis|date:"d/m/Y" }}{% endif %}
+                    </span>
+                </div>
+            {% empty %}
+                <p class="small text-secondary mb-0">Sin vacunas registradas.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="tarjeta p-3 h-100">
+            <h2 class="h6 mb-3">Historial clínico consolidado</h2>
+            <p class="small text-secondary">
+                Obtenido con el procedimiento almacenado <code>sp_historial_mascota</code>, que combina
+                atenciones clínicas y vacunas en orden descendente por fecha.
+            </p>
+            {% for registro in historial %}
+                <div class="lienzo-historial mb-3">
+                    <div class="d-flex justify-content-between">
+                        <span class="fw-semibold">{{ registro.titulo }}</span>
+                        <span class="insignia-suave">{{ registro.tipo }}</span>
+                    </div>
+                    <div class="small text-secondary mb-1">
+                        {{ registro.fecha|date:"d/m/Y" }} · {{ registro.profesional }}
+                    </div>
+                    <div class="small">{{ registro.detalle }}</div>
+                </div>
+            {% empty %}
+                <p class="text-secondary mb-0">Esta mascota aún no tiene atenciones registradas.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,7 @@
+# Mantener scripts/configuración Linux utilizables al clonar desde Windows.
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.sql text eol=lf
+*.conf.example text eol=lf
+*.service.example text eol=lf

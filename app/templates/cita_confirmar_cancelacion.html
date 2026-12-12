@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Confirmar cancelación · VetGestión{% endblock %}
+{% block contenido %}
+<div class="tarjeta p-4" style="max-width:720px">
+    <h1 class="h3">Confirmar cancelación</h1>
+    <p>¿Desea cancelar la cita de <strong>{{ cita.mascota.nombre }}</strong> del {{ cita.fecha|date:"d/m/Y" }} a las {{ cita.hora|time:"H:i" }} con {{ cita.profesional }}?</p>
+    <p>La cita todavía no ha sido cancelada.</p>
+    <form method="post" action="{% url 'cita_estado' cita.id %}">
+        {% csrf_token %}
+        <input type="hidden" name="estado_id" value="{{ estado.id }}">
+        <input type="hidden" name="observaciones" value="{{ observaciones }}">
+        <button class="btn btn-danger" type="submit" name="confirmar" value="si">Sí, cancelar cita</button>
+        <a class="btn btn-outline-secondary" href="{% url 'agenda' %}?fecha={{ cita.fecha|date:'Y-m-d' }}">Volver sin cancelar</a>
+    </form>
+</div>
+{% endblock %}

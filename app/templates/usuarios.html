@@ -1,0 +1,48 @@
+﻿{% extends "base.html" %}
+{% block titulo %}Usuarios y roles · VetGestión{% endblock %}
+{% block contenido %}
+
+<div class="mb-4">
+    <h1 class="h3 mb-1">Usuarios y roles</h1>
+    <p class="migas mb-0">Permisos de acceso según el perfil asignado</p>
+    <a class="btn btn-primario mt-2" href="{% url 'usuario_crear' %}">+ Nuevo usuario</a>
+</div>
+
+<div class="row g-3">
+    {% for usuario in usuarios %}
+        <div class="col-md-6 col-xl-4">
+            <div class="tarjeta p-3 h-100">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="fw-semibold">{{ usuario.get_full_name|default:usuario.username }}</div>
+                        <div class="small text-secondary">{{ usuario.username }} · {{ usuario.email|default:"sin correo" }}</div>
+                    </div>
+                    <span class="insignia-suave">{{ usuario.rol.nombre|capfirst }}</span>
+                </div>
+                <form method="post" class="d-flex gap-2 mt-3">
+                    {% csrf_token %}
+                    <input type="hidden" name="usuario_id" value="{{ usuario.id }}">
+                    <select name="rol_id" class="form-select form-select-sm" {% if usuario.id == user.id %}disabled{% endif %}>
+                        {% for rol in roles %}
+                            <option value="{{ rol.id }}" {% if rol.id == usuario.rol_id %}selected{% endif %}>
+                                {{ rol.nombre|capfirst }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                    <div class="form-check form-switch d-flex align-items-center">
+                        <input class="form-check-input" type="checkbox" name="activo" id="activo_{{ usuario.id }}"
+                               {% if usuario.is_active %}checked{% endif %} {% if usuario.id == user.id %}disabled{% endif %}>
+                        <label class="form-check-label small" for="activo_{{ usuario.id }}">Activo</label>
+                    </div>
+                    <button class="btn btn-sm btn-primario" type="submit" {% if usuario.id == user.id %}disabled{% endif %}>Guardar</button>
+                </form>
+                {% if usuario.id == user.id %}
+                    <p class="small text-warning mt-2 mb-0">Esta es su propia cuenta: no puede cambiar su rol ni desactivarse.</p>
+                {% endif %}
+                <p class="small text-secondary mt-2 mb-0">{{ usuario.rol.descripcion }}</p>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

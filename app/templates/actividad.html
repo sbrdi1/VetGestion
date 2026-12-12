@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block titulo %}Auditoría · VetGestión{% endblock %}
+{% block contenido %}
+
+<div class="mb-4">
+    <h1 class="h3 mb-1">Bitácora de auditoría</h1>
+    <p class="migas mb-0">Últimos 40 movimientos registrados por la aplicación y por el disparador
+        <code>trg_bitacora_cita</code></p>
+</div>
+
+<div class="tarjeta p-3">
+    <div class="table-responsive">
+        <table class="table tabla mb-0">
+            <thead>
+            <tr>
+                <th>Fecha y hora</th>
+                <th>Usuario</th>
+                <th>Acción</th>
+                <th>Entidad</th>
+                <th>Detalle</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for registro in registros %}
+                <tr>
+                    <td class="small">{{ registro.fecha|date:"d/m/Y H:i:s" }}</td>
+                    <td>{{ registro.usuario|default:"Sistema" }}</td>
+                    <td><span class="insignia-suave">{{ registro.accion }}</span></td>
+                    <td class="text-capitalize">{{ registro.entidad }}{% if registro.entidad_id %} #{{ registro.entidad_id }}{% endif %}</td>
+                    <td class="small text-secondary">{{ registro.detalle }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center text-secondary py-4">
+                        Todavía no hay movimientos registrados en la bitácora.
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

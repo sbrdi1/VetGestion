@@ -1,0 +1,484 @@
+Found 127 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: admin, auth, contenttypes, sessions, vetgestion
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  No migrations to apply.
+System check identified no issues (0 silenced).
+Creating test database for alias 'default' ('test_vetgestion_es4_20261211')...
+
+test_base_es_independiente (vetgestion.tests.test_es4.AceptacionES4.test_base_es_independiente) ... ok
+test_hu01_ca3_logout_bloquea_acceso (vetgestion.tests.test_es4.AceptacionES4.test_hu01_ca3_logout_bloquea_acceso) ... ok
+test_hu02_ca1_campos_obligatorios (vetgestion.tests.test_es4.AceptacionES4.test_hu02_ca1_campos_obligatorios) ... ok
+test_hu02_ca2_correo_y_telefono_invalidos (vetgestion.tests.test_es4.AceptacionES4.test_hu02_ca2_correo_y_telefono_invalidos) ... ok
+test_hu02_ca3_actualiza_y_consulta (vetgestion.tests.test_es4.AceptacionES4.test_hu02_ca3_actualiza_y_consulta) ... ok
+test_hu03_ca1_rechaza_propietario_inexistente (vetgestion.tests.test_es4.AceptacionES4.test_hu03_ca1_rechaza_propietario_inexistente) ... ok
+test_hu03_ca2_campos_obligatorios (vetgestion.tests.test_es4.AceptacionES4.test_hu03_ca2_campos_obligatorios) ... ok
+test_hu03_ca3_edicion_conserva_historial (vetgestion.tests.test_es4.AceptacionES4.test_hu03_ca3_edicion_conserva_historial) ... ok
+test_hu04_ca1_busqueda_nombre_propietario_microchip (vetgestion.tests.test_es4.AceptacionES4.test_hu04_ca1_busqueda_nombre_propietario_microchip) ... ok
+test_hu04_ca3_enlace_resultado_abre_ficha (vetgestion.tests.test_es4.AceptacionES4.test_hu04_ca3_enlace_resultado_abre_ficha) ... ok
+test_hu05_ca1_rechaza_campos_faltantes (vetgestion.tests.test_es4.AceptacionES4.test_hu05_ca1_rechaza_campos_faltantes) ... ok
+test_hu05_ca3_cita_futura_visible_inmediatamente (vetgestion.tests.test_es4.AceptacionES4.test_hu05_ca3_cita_futura_visible_inmediatamente) ... ok
+test_hu06_ca1_reagenda_y_libera_bloque_anterior (vetgestion.tests.test_es4.AceptacionES4.test_hu06_ca1_reagenda_y_libera_bloque_anterior) ... ok
+test_hu06_ca2_ca3_cancelacion_exige_confirmacion_y_muestra_estado (vetgestion.tests.test_es4.AceptacionES4.test_hu06_ca2_ca3_cancelacion_exige_confirmacion_y_muestra_estado) ... ok
+test_hu07_ca2_diagnostico_y_fecha_obligatorios (vetgestion.tests.test_es4.AceptacionES4.test_hu07_ca2_diagnostico_y_fecha_obligatorios) ... ok
+test_hu08_ca2_datos_vacuna_en_ficha (vetgestion.tests.test_es4.AceptacionES4.test_hu08_ca2_datos_vacuna_en_ficha) ... ok
+test_hu08_ca3_limites_cero_treinta_treintayuno (vetgestion.tests.test_es4.AceptacionES4.test_hu08_ca3_limites_cero_treinta_treintayuno) ... ok
+test_hu09_ca1_ca2_periodo_y_totales_controlados (vetgestion.tests.test_es4.AceptacionES4.test_hu09_ca1_ca2_periodo_y_totales_controlados) ... ok
+test_parametros_invalidos_no_producen_500 (vetgestion.tests.test_es4.AceptacionES4.test_parametros_invalidos_no_producen_500) ... ok
+test_recepcion_no_consulta_servicios_clinicos (vetgestion.tests.test_es4.AceptacionES4.test_recepcion_no_consulta_servicios_clinicos) ... ok
+test_rf02_alta_denegada_a_otros_roles (vetgestion.tests.test_es4.AceptacionES4.test_rf02_alta_denegada_a_otros_roles) ... 2026-12-11 20:42:57,912 WARNING django.request Forbidden (Permission denied): /usuarios/nuevo/
+Traceback (most recent call last):
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\Documents\VetGestion_revision\VetGestion_U2\app\vetgestion\permisos.py", line 230, in envoltura
+    raise PermissionDenied(
+django.core.exceptions.PermissionDenied: El rol activo no tiene permiso para esta operacion.
+2026-12-11 20:42:58,019 WARNING django.request Forbidden (Permission denied): /usuarios/nuevo/
+Traceback (most recent call last):
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\Documents\VetGestion_revision\VetGestion_U2\app\vetgestion\permisos.py", line 230, in envoltura
+    raise PermissionDenied(
+django.core.exceptions.PermissionDenied: El rol activo no tiene permiso para esta operacion.
+ok
+test_rf02_alta_usuario_hash_y_perfil (vetgestion.tests.test_es4.AceptacionES4.test_rf02_alta_usuario_hash_y_perfil) ... ok
+test_rf02_rechaza_password_debil_y_duplicado (vetgestion.tests.test_es4.AceptacionES4.test_rf02_rechaza_password_debil_y_duplicado) ... 2026-12-11 20:43:02,675 ERROR django.request Internal Server Error: /usuarios/nuevo/
+Traceback (most recent call last):
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\Documents\VetGestion_revision\VetGestion_U2\app\vetgestion\permisos.py", line 233, in envoltura
+    return vista(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\Documents\VetGestion_revision\VetGestion_U2\app\vetgestion\views.py", line 401, in usuario_crear
+    if request.method == "POST" and form.is_valid():
+                                    ^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\forms\forms.py", line 206, in is_valid
+    return self.is_bound and not self.errors
+                                 ^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\forms\forms.py", line 201, in errors
+    self.full_clean()
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\forms\forms.py", line 338, in full_clean
+    self._clean_form()
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\forms\forms.py", line 354, in _clean_form
+    cleaned_data = self.clean()
+                   ^^^^^^^^^^^^
+  File "C:\Users\X1\Documents\VetGestion_revision\VetGestion_U2\app\vetgestion\forms.py", line 109, in clean
+    if len(datos.get(nombre, "")) > maximo:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: object of type 'NoneType' has no len()
+ERROR
+test_rut_rechaza_verificador_multicaracter (vetgestion.tests.test_es4.AceptacionES4.test_rut_rechaza_verificador_multicaracter) ... ok
+test_el_administrador_accede_a_los_recursos_restringidos (vetgestion.tests.test_seguridad.PruebaAutorizacionPorRol.test_el_administrador_accede_a_los_recursos_restringidos) ... ok
+test_el_intento_denegado_queda_registrado_en_la_bitacora (vetgestion.tests.test_seguridad.PruebaAutorizacionPorRol.test_el_intento_denegado_queda_registrado_en_la_bitacora) ... 2026-12-11 20:43:08,139 WARNING django.request Forbidden (Permission denied): /reportes/
+Traceback (most recent call last):
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\Documents\VetGestion_revision\VetGestion_U2\app\vetgestion\permisos.py", line 230, in envoltura
+    raise PermissionDenied(
+django.core.exceptions.PermissionDenied: El rol activo no tiene permiso para esta operacion.
+ok
+test_el_veterinario_conserva_el_acceso_clinico (vetgestion.tests.test_seguridad.PruebaAutorizacionPorRol.test_el_veterinario_conserva_el_acceso_clinico) ... ok
+test_el_visitante_es_derivado_al_ingreso_y_no_a_un_403 (vetgestion.tests.test_seguridad.PruebaAutorizacionPorRol.test_el_visitante_es_derivado_al_ingreso_y_no_a_un_403) ... ok
+test_la_bitacora_denegada_no_guarda_credenciales (vetgestion.tests.test_seguridad.PruebaAutorizacionPorRol.test_la_bitacora_denegada_no_guarda_credenciales) ... 2026-12-11 20:43:12,992 WARNING django.request Forbidden (Permission denied): /usuarios/
+Traceback (most recent call last):
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\Documents\VetGestion_revision\VetGestion_U2\app\vetgestion\permisos.py", line 230, in envoltura
+    raise PermissionDenied(
+django.core.exceptions.PermissionDenied: El rol activo no tiene permiso para esta operacion.
+ok
+test_recepcion_recibe_403_en_los_recursos_clinicos_y_administrativos (vetgestion.tests.test_seguridad.PruebaAutorizacionPorRol.test_recepcion_recibe_403_en_los_recursos_clinicos_y_administrativos) ... 2026-12-11 20:43:15,278 WARNING django.request Forbidden (Permission denied): /ficha/8/
+Traceback (most recent call last):
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\Documents\VetGestion_revision\VetGestion_U2\app\vetgestion\permisos.py", line 230, in envoltura
+    raise PermissionDenied(
+django.core.exceptions.PermissionDenied: El rol activo no tiene permiso para esta operacion.
+2026-12-11 20:43:15,289 WARNING django.request Forbidden (Permission denied): /ficha/8/atencion/
+Traceback (most recent call last):
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\Documents\VetGestion_revision\VetGestion_U2\app\vetgestion\permisos.py", line 230, in envoltura
+    raise PermissionDenied(
+django.core.exceptions.PermissionDenied: El rol activo no tiene permiso para esta operacion.
+2026-12-11 20:43:15,300 WARNING django.request Forbidden (Permission denied): /ficha/8/vacuna/
+Traceback (most recent call last):
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\Documents\VetGestion_revision\VetGestion_U2\app\vetgestion\permisos.py", line 230, in envoltura
+    raise PermissionDenied(
+django.core.exceptions.PermissionDenied: El rol activo no tiene permiso para esta operacion.
+2026-12-11 20:43:15,313 WARNING django.request Forbidden (Permission denied): /actividad/
+Traceback (most recent call last):
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\Documents\VetGestion_revision\VetGestion_U2\app\vetgestion\permisos.py", line 230, in envoltura
+    raise PermissionDenied(
+django.core.exceptions.PermissionDenied: El rol activo no tiene permiso para esta operacion.
+2026-12-11 20:43:15,326 WARNING django.request Forbidden (Permission denied): /reportes/
+Traceback (most recent call last):
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\Documents\VetGestion_revision\VetGestion_U2\app\vetgestion\permisos.py", line 230, in envoltura
+    raise PermissionDenied(
+django.core.exceptions.PermissionDenied: El rol activo no tiene permiso para esta operacion.
+2026-12-11 20:43:15,337 WARNING django.request Forbidden (Permission denied): /usuarios/
+Traceback (most recent call last):
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\Documents\VetGestion_revision\VetGestion_U2\app\vetgestion\permisos.py", line 230, in envoltura
+    raise PermissionDenied(
+django.core.exceptions.PermissionDenied: El rol activo no tiene permiso para esta operacion.
+ok
+test_veterinario_recibe_403_en_bitacora_reportes_y_usuarios (vetgestion.tests.test_seguridad.PruebaAutorizacionPorRol.test_veterinario_recibe_403_en_bitacora_reportes_y_usuarios) ... 2026-12-11 20:43:17,951 WARNING django.request Forbidden (Permission denied): /actividad/
+Traceback (most recent call last):
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\Documents\VetGestion_revision\VetGestion_U2\app\vetgestion\permisos.py", line 230, in envoltura
+    raise PermissionDenied(
+django.core.exceptions.PermissionDenied: El rol activo no tiene permiso para esta operacion.
+2026-12-11 20:43:17,960 WARNING django.request Forbidden (Permission denied): /reportes/
+Traceback (most recent call last):
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\Documents\VetGestion_revision\VetGestion_U2\app\vetgestion\permisos.py", line 230, in envoltura
+    raise PermissionDenied(
+django.core.exceptions.PermissionDenied: El rol activo no tiene permiso para esta operacion.
+2026-12-11 20:43:17,968 WARNING django.request Forbidden (Permission denied): /usuarios/
+Traceback (most recent call last):
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\Documents\VetGestion_revision\VetGestion_U2\app\vetgestion\permisos.py", line 230, in envoltura
+    raise PermissionDenied(
+django.core.exceptions.PermissionDenied: El rol activo no tiene permiso para esta operacion.
+ok
+test_el_panel_de_django_no_esta_expuesto_por_defecto (vetgestion.tests.test_seguridad.PruebaConfiguracionDelProyecto.test_el_panel_de_django_no_esta_expuesto_por_defecto) ... ok
+test_hay_validadores_de_contrasena_activos (vetgestion.tests.test_seguridad.PruebaConfiguracionDelProyecto.test_hay_validadores_de_contrasena_activos) ... ok
+test_la_aplicacion_no_arranca_sin_clave_secreta (vetgestion.tests.test_seguridad.PruebaConfiguracionDelProyecto.test_la_aplicacion_no_arranca_sin_clave_secreta) ... ok
+test_la_clave_secreta_no_tiene_valor_de_respaldo_en_el_codigo (vetgestion.tests.test_seguridad.PruebaConfiguracionDelProyecto.test_la_clave_secreta_no_tiene_valor_de_respaldo_en_el_codigo) ... ok
+test_las_cabeceras_refuerzan_el_navegador (vetgestion.tests.test_seguridad.PruebaConfiguracionDelProyecto.test_las_cabeceras_refuerzan_el_navegador) ... ok
+test_los_middlewares_de_seguridad_estan_presentes (vetgestion.tests.test_seguridad.PruebaConfiguracionDelProyecto.test_los_middlewares_de_seguridad_estan_presentes) ... ok
+test_el_rut_duplicado_se_rechaza_en_el_formulario (vetgestion.tests.test_seguridad.PruebaErroresDeIntegridad.test_el_rut_duplicado_se_rechaza_en_el_formulario) ... ok
+test_las_vistas_no_capturan_excepciones_genericas (vetgestion.tests.test_seguridad.PruebaErroresDeIntegridad.test_las_vistas_no_capturan_excepciones_genericas)
+`except Exception` ocultaria errores reales; debe quedar solo el concreto. ... ok
+test_un_error_de_integridad_muestra_un_mensaje_generico (vetgestion.tests.test_seguridad.PruebaErroresDeIntegridad.test_un_error_de_integridad_muestra_un_mensaje_generico) ... ok
+test_cada_fila_declera_los_tres_roles (vetgestion.tests.test_seguridad.PruebaMatrizDePermisos.test_cada_fila_declera_los_tres_roles) ... ok
+test_la_matriz_coincide_con_los_privilegios_del_codigo (vetgestion.tests.test_seguridad.PruebaMatrizDePermisos.test_la_matriz_coincide_con_los_privilegios_del_codigo)
+Cada columna debe decir 'No (403)' si y solo si el rol esta excluido. ... ok
+test_todo_recurso_restringido_declara_al_menos_un_rol (vetgestion.tests.test_seguridad.PruebaMatrizDePermisos.test_todo_recurso_restringido_declara_al_menos_un_rol) ... ok
+test_el_administrador_conserva_el_enlace_a_la_ficha (vetgestion.tests.test_seguridad.PruebaOcultamientoClinico.test_el_administrador_conserva_el_enlace_a_la_ficha) ... ok
+test_el_menu_de_auditoria_es_exclusivo_del_administrador (vetgestion.tests.test_seguridad.PruebaOcultamientoClinico.test_el_menu_de_auditoria_es_exclusivo_del_administrador) ... ok
+test_el_panel_de_recepcion_no_muestra_diagnosticos_ni_vacunas (vetgestion.tests.test_seguridad.PruebaOcultamientoClinico.test_el_panel_de_recepcion_no_muestra_diagnosticos_ni_vacunas) ... ok
+test_el_panel_del_veterinario_si_muestra_el_resumen_clinico (vetgestion.tests.test_seguridad.PruebaOcultamientoClinico.test_el_panel_del_veterinario_si_muestra_el_resumen_clinico) ... ok
+test_recepcion_no_encuentra_el_enlace_a_la_ficha (vetgestion.tests.test_seguridad.PruebaOcultamientoClinico.test_recepcion_no_encuentra_el_enlace_a_la_ficha) ... ok
+test_existen_las_plantillas_de_error (vetgestion.tests.test_seguridad.PruebaPaginasDeError.test_existen_las_plantillas_de_error) ... ok
+test_la_pantalla_403_no_filtra_detalles_tecnicos (vetgestion.tests.test_seguridad.PruebaPaginasDeError.test_la_pantalla_403_no_filtra_detalles_tecnicos) ... 2026-12-11 20:43:41,392 WARNING django.request Forbidden (Permission denied): /reportes/
+Traceback (most recent call last):
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\Documents\VetGestion_revision\VetGestion_U2\app\vetgestion\permisos.py", line 230, in envoltura
+    raise PermissionDenied(
+django.core.exceptions.PermissionDenied: El rol activo no tiene permiso para esta operacion.
+ok
+test_la_pantalla_403_usa_la_plantilla_propia (vetgestion.tests.test_seguridad.PruebaPaginasDeError.test_la_pantalla_403_usa_la_plantilla_propia) ... 2026-12-11 20:43:43,716 WARNING django.request Forbidden (Permission denied): /reportes/
+Traceback (most recent call last):
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\Documents\VetGestion_revision\VetGestion_U2\app\vetgestion\permisos.py", line 230, in envoltura
+    raise PermissionDenied(
+django.core.exceptions.PermissionDenied: El rol activo no tiene permiso para esta operacion.
+ok
+test_la_plantilla_500_no_filtra_detalles_tecnicos (vetgestion.tests.test_seguridad.PruebaPaginasDeError.test_la_plantilla_500_no_filtra_detalles_tecnicos) ... ok
+test_el_formulario_incluye_el_token (vetgestion.tests.test_seguridad.PruebaProteccionCsrf.test_el_formulario_incluye_el_token) ... ok
+test_un_post_sin_token_es_rechazado (vetgestion.tests.test_seguridad.PruebaProteccionCsrf.test_un_post_sin_token_es_rechazado) ... 2026-12-11 20:43:48,253 WARNING django.security.csrf Forbidden (CSRF cookie not set.): /mascotas/nueva/
+ok
+test_el_administrador_no_cambia_su_propio_rol (vetgestion.tests.test_seguridad.PruebaProteccionDeCuentas.test_el_administrador_no_cambia_su_propio_rol) ... ok
+test_el_administrador_no_se_desactiva (vetgestion.tests.test_seguridad.PruebaProteccionDeCuentas.test_el_administrador_no_se_desactiva) ... ok
+test_un_usuario_inexistente_no_produce_un_error_500 (vetgestion.tests.test_seguridad.PruebaProteccionDeCuentas.test_un_usuario_inexistente_no_produce_un_error_500) ... ok
+test_permite_una_cita_que_empieza_al_terminar_la_anterior (vetgestion.tests.test_seguridad.PruebaSolapamientoAlEditar.test_permite_una_cita_que_empieza_al_terminar_la_anterior) ... ok
+test_rechaza_una_cita_que_se_solapa (vetgestion.tests.test_seguridad.PruebaSolapamientoAlEditar.test_rechaza_una_cita_que_se_solapa) ... ok
+test_una_cita_cancelada_no_ocupa_el_horario (vetgestion.tests.test_seguridad.PruebaSolapamientoAlEditar.test_una_cita_cancelada_no_ocupa_el_horario) ... ok
+test_el_microchip_se_normaliza_y_se_valida (vetgestion.tests.test_seguridad.PruebaValidacionesDelServidor.test_el_microchip_se_normaliza_y_se_valida) ... ok
+test_el_microchip_vacio_no_choca_con_la_restriccion_de_unicidad (vetgestion.tests.test_seguridad.PruebaValidacionesDelServidor.test_el_microchip_vacio_no_choca_con_la_restriccion_de_unicidad)
+Sin este control la segunda mascota sin microchip falla al guardar. ... ok
+test_el_nacimiento_no_puede_ser_futuro (vetgestion.tests.test_seguridad.PruebaValidacionesDelServidor.test_el_nacimiento_no_puede_ser_futuro) ... ok
+test_el_peso_debe_ser_positivo (vetgestion.tests.test_seguridad.PruebaValidacionesDelServidor.test_el_peso_debe_ser_positivo) ... ok
+test_el_rut_acepta_el_digito_verificador_correcto (vetgestion.tests.test_seguridad.PruebaValidacionesDelServidor.test_el_rut_acepta_el_digito_verificador_correcto) ... ok
+test_el_rut_acepta_el_verificador_en_letra (vetgestion.tests.test_seguridad.PruebaValidacionesDelServidor.test_el_rut_acepta_el_verificador_en_letra) ... ok
+test_el_rut_rechaza_el_digito_verificador_incorrecto (vetgestion.tests.test_seguridad.PruebaValidacionesDelServidor.test_el_rut_rechaza_el_digito_verificador_incorrecto) ... ok
+test_el_rut_se_normaliza_sin_puntos (vetgestion.tests.test_seguridad.PruebaValidacionesDelServidor.test_el_rut_se_normaliza_sin_puntos) ... ok
+test_el_telefono_se_valida (vetgestion.tests.test_seguridad.PruebaValidacionesDelServidor.test_el_telefono_se_valida) ... ok
+test_la_duracion_respeta_el_rango_de_la_base_de_datos (vetgestion.tests.test_seguridad.PruebaValidacionesDelServidor.test_la_duracion_respeta_el_rango_de_la_base_de_datos) ... ok
+test_una_atencion_no_puede_registrarse_en_el_futuro (vetgestion.tests.test_seguridad.PruebaValidacionesDelServidor.test_una_atencion_no_puede_registrarse_en_el_futuro) ... ok
+test_una_cita_nueva_no_puede_quedar_en_el_pasado (vetgestion.tests.test_seguridad.PruebaValidacionesDelServidor.test_una_cita_nueva_no_puede_quedar_en_el_pasado) ... ok
+test_una_vacuna_no_puede_aplicarse_en_el_futuro (vetgestion.tests.test_seguridad.PruebaValidacionesDelServidor.test_una_vacuna_no_puede_aplicarse_en_el_futuro) ... ok
+test_el_formulario_no_expone_el_selector_de_mascota (vetgestion.tests.test_seguridad.PruebaVinculacionDeMascotaPorUrl.test_el_formulario_no_expone_el_selector_de_mascota) ... ok
+test_el_veterinario_no_puede_registrar_a_nombre_de_otro_profesional (vetgestion.tests.test_seguridad.PruebaVinculacionDeMascotaPorUrl.test_el_veterinario_no_puede_registrar_a_nombre_de_otro_profesional) ... ok
+test_la_atencion_se_guarda_en_la_mascota_de_la_url (vetgestion.tests.test_seguridad.PruebaVinculacionDeMascotaPorUrl.test_la_atencion_se_guarda_en_la_mascota_de_la_url) ... ok
+test_la_bitacora_no_copia_el_diagnostico (vetgestion.tests.test_seguridad.PruebaVinculacionDeMascotaPorUrl.test_la_bitacora_no_copia_el_diagnostico) ... ok
+test_la_vacuna_se_guarda_en_la_mascota_de_la_url (vetgestion.tests.test_seguridad.PruebaVinculacionDeMascotaPorUrl.test_la_vacuna_se_guarda_en_la_mascota_de_la_url) ... ok
+test_no_se_acepta_una_cita_de_otra_mascota (vetgestion.tests.test_seguridad.PruebaVinculacionDeMascotaPorUrl.test_no_se_acepta_una_cita_de_otra_mascota) ... ok
+test_el_disparador_rechaza_atencion_en_mascota_inactiva (vetgestion.tests.test_servicios.PruebaDisparadores.test_el_disparador_rechaza_atencion_en_mascota_inactiva) ... ok
+test_el_disparador_registra_el_usuario_de_la_sesion (vetgestion.tests.test_servicios.PruebaDisparadores.test_el_disparador_registra_el_usuario_de_la_sesion) ... ok
+test_el_disparador_registra_la_creacion_de_citas (vetgestion.tests.test_servicios.PruebaDisparadores.test_el_disparador_registra_la_creacion_de_citas) ... ok
+test_omite_horarios_ocupados_por_el_profesional (vetgestion.tests.test_servicios.PruebaDisponibilidad.test_omite_horarios_ocupados_por_el_profesional) ... ok
+test_existen_las_vistas_de_apoyo (vetgestion.tests.test_servicios.PruebaEsquema.test_existen_las_vistas_de_apoyo) ... ok
+test_existen_todas_las_tablas_del_dominio (vetgestion.tests.test_servicios.PruebaEsquema.test_existen_todas_las_tablas_del_dominio) ... ok
+test_los_datos_de_prueba_estan_cargados (vetgestion.tests.test_servicios.PruebaEsquema.test_los_datos_de_prueba_estan_cargados) ... ok
+test_los_tres_roles_del_proyecto_existen (vetgestion.tests.test_servicios.PruebaEsquema.test_los_tres_roles_del_proyecto_existen) ... ok
+test_busqueda_de_mascotas_encuentra_por_propietario (vetgestion.tests.test_servicios.PruebaHistorialYReportes.test_busqueda_de_mascotas_encuentra_por_propietario) ... ok
+test_busqueda_ignora_textos_muy_cortos (vetgestion.tests.test_servicios.PruebaHistorialYReportes.test_busqueda_ignora_textos_muy_cortos) ... ok
+test_historial_consolida_atenciones_y_vacunas (vetgestion.tests.test_servicios.PruebaHistorialYReportes.test_historial_consolida_atenciones_y_vacunas) ... ok
+test_historial_de_una_mascota_sin_antecedentes (vetgestion.tests.test_servicios.PruebaHistorialYReportes.test_historial_de_una_mascota_sin_antecedentes) ... ok
+test_resumen_clinica_cuadra_con_las_tablas (vetgestion.tests.test_servicios.PruebaHistorialYReportes.test_resumen_clinica_cuadra_con_las_tablas) ... ok
+test_resumen_clinica_filtra_por_periodo (vetgestion.tests.test_servicios.PruebaHistorialYReportes.test_resumen_clinica_filtra_por_periodo) ... ok
+test_vacunas_por_vencer_respeta_el_plazo_indicado (vetgestion.tests.test_servicios.PruebaHistorialYReportes.test_vacunas_por_vencer_respeta_el_plazo_indicado) ... ok
+test_agenda_una_cita_nueva_y_devuelve_su_identificador (vetgestion.tests.test_servicios.PruebaRegistrarCita.test_agenda_una_cita_nueva_y_devuelve_su_identificador) ... ok
+test_permite_una_cita_justo_al_terminar_la_anterior (vetgestion.tests.test_servicios.PruebaRegistrarCita.test_permite_una_cita_justo_al_terminar_la_anterior) ... ok
+test_rechaza_una_cita_con_horario_solapado (vetgestion.tests.test_servicios.PruebaRegistrarCita.test_rechaza_una_cita_con_horario_solapado) ... ok
+test_rechaza_una_cita_para_una_mascota_inexistente (vetgestion.tests.test_servicios.PruebaRegistrarCita.test_rechaza_una_cita_para_una_mascota_inexistente) ... ok
+test_rechaza_una_duracion_inferior_al_minimo (vetgestion.tests.test_servicios.PruebaRegistrarCita.test_rechaza_una_duracion_inferior_al_minimo) ... ok
+test_credenciales_invalidas_no_inician_sesion (vetgestion.tests.test_vistas.PruebaAcceso.test_credenciales_invalidas_no_inician_sesion) ... ok
+test_sesion_iniciada_llega_al_panel (vetgestion.tests.test_vistas.PruebaAcceso.test_sesion_iniciada_llega_al_panel) ... ok
+test_visitante_es_derivado_al_formulario_de_ingreso (vetgestion.tests.test_vistas.PruebaAcceso.test_visitante_es_derivado_al_formulario_de_ingreso) ... ok
+test_agenda_una_cita_disponible (vetgestion.tests.test_vistas.PruebaAgenda.test_agenda_una_cita_disponible) ... ok
+test_cambia_el_estado_de_una_cita (vetgestion.tests.test_vistas.PruebaAgenda.test_cambia_el_estado_de_una_cita) ... ok
+test_la_agenda_ignora_una_fecha_invalida (vetgestion.tests.test_vistas.PruebaAgenda.test_la_agenda_ignora_una_fecha_invalida) ... ok
+test_la_agenda_muestra_las_citas_de_la_fecha (vetgestion.tests.test_vistas.PruebaAgenda.test_la_agenda_muestra_las_citas_de_la_fecha) ... ok
+test_muestra_el_error_de_horario_ocupado (vetgestion.tests.test_vistas.PruebaAgenda.test_muestra_el_error_de_horario_ocupado) ... ok
+test_busca_mascotas_por_nombre_de_propietario (vetgestion.tests.test_vistas.PruebaConsultas.test_busca_mascotas_por_nombre_de_propietario) ... ok
+test_el_panel_muestra_las_citas_de_hoy (vetgestion.tests.test_vistas.PruebaConsultas.test_el_panel_muestra_las_citas_de_hoy) ... ok
+test_el_reporte_filtra_por_periodo (vetgestion.tests.test_vistas.PruebaConsultas.test_el_reporte_filtra_por_periodo) ... ok
+test_filtra_propietarios_por_texto (vetgestion.tests.test_vistas.PruebaConsultas.test_filtra_propietarios_por_texto) ... ok
+test_la_bitacora_muestra_los_movimientos (vetgestion.tests.test_vistas.PruebaConsultas.test_la_bitacora_muestra_los_movimientos) ... ok
+test_la_ficha_muestra_el_historial_consolidado (vetgestion.tests.test_vistas.PruebaConsultas.test_la_ficha_muestra_el_historial_consolidado) ... ok
+test_una_ficha_inexistente_responde_404 (vetgestion.tests.test_vistas.PruebaConsultas.test_una_ficha_inexistente_responde_404) ... 2026-12-11 20:46:03,640 WARNING django.request Not Found: /ficha/999999/
+ok
+test_administrador_accede_a_los_reportes (vetgestion.tests.test_vistas.PruebaPermisos.test_administrador_accede_a_los_reportes) ... ok
+test_el_administrador_cambia_el_rol_de_un_usuario (vetgestion.tests.test_vistas.PruebaPermisos.test_el_administrador_cambia_el_rol_de_un_usuario) ... ok
+test_recepcion_no_accede_a_los_reportes (vetgestion.tests.test_vistas.PruebaPermisos.test_recepcion_no_accede_a_los_reportes) ... 2026-12-11 20:46:12,816 WARNING django.request Forbidden (Permission denied): /reportes/
+Traceback (most recent call last):
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\Documents\VetGestion_revision\VetGestion_U2\app\vetgestion\permisos.py", line 230, in envoltura
+    raise PermissionDenied(
+django.core.exceptions.PermissionDenied: El rol activo no tiene permiso para esta operacion.
+ok
+test_recepcion_no_registra_una_atencion_clinica (vetgestion.tests.test_vistas.PruebaPermisos.test_recepcion_no_registra_una_atencion_clinica) ... 2026-12-11 20:46:15,939 WARNING django.request Forbidden (Permission denied): /ficha/8/atencion/
+Traceback (most recent call last):
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\Documents\VetGestion_revision\VetGestion_U2\app\vetgestion\permisos.py", line 230, in envoltura
+    raise PermissionDenied(
+django.core.exceptions.PermissionDenied: El rol activo no tiene permiso para esta operacion.
+ok
+test_veterinario_no_administra_los_usuarios (vetgestion.tests.test_vistas.PruebaPermisos.test_veterinario_no_administra_los_usuarios) ... 2026-12-11 20:46:18,927 WARNING django.request Forbidden (Permission denied): /usuarios/
+Traceback (most recent call last):
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\Documents\VetGestion_revision\VetGestion_U2\app\vetgestion\permisos.py", line 230, in envoltura
+    raise PermissionDenied(
+django.core.exceptions.PermissionDenied: El rol activo no tiene permiso para esta operacion.
+ok
+test_rechaza_un_rut_con_digito_verificador_incorrecto (vetgestion.tests.test_vistas.PruebaRegistroDeDatos.test_rechaza_un_rut_con_digito_verificador_incorrecto) ... ok
+test_rechaza_un_rut_invalido (vetgestion.tests.test_vistas.PruebaRegistroDeDatos.test_rechaza_un_rut_invalido) ... ok
+test_rechaza_una_vacuna_con_proxima_dosis_anterior (vetgestion.tests.test_vistas.PruebaRegistroDeDatos.test_rechaza_una_vacuna_con_proxima_dosis_anterior) ... ok
+test_registra_un_propietario_desde_el_formulario (vetgestion.tests.test_vistas.PruebaRegistroDeDatos.test_registra_un_propietario_desde_el_formulario) ... ok
+test_registra_una_atencion_clinica_como_veterinario (vetgestion.tests.test_vistas.PruebaRegistroDeDatos.test_registra_una_atencion_clinica_como_veterinario) ... ok
+test_registra_una_mascota (vetgestion.tests.test_vistas.PruebaRegistroDeDatos.test_registra_una_mascota) ... ok
+test_registra_una_vacuna_con_proxima_dosis (vetgestion.tests.test_vistas.PruebaRegistroDeDatos.test_registra_una_vacuna_con_proxima_dosis) ... ok
+test_vectores_independientes (vetgestion.tests.test_es4.RutModuloOnce.test_vectores_independientes) ... ok
+
+======================================================================
+ERROR: test_rf02_rechaza_password_debil_y_duplicado (vetgestion.tests.test_es4.AceptacionES4.test_rf02_rechaza_password_debil_y_duplicado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\X1\Documents\VetGestion_revision\VetGestion_U2\app\vetgestion\tests\test_es4.py", line 154, in test_rf02_rechaza_password_debil_y_duplicado
+    response = self.client.post(reverse("usuario_crear"), dict(username=username, rol=self.admin.rol_id,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\test\client.py", line 1156, in post
+    response = super().post(
+               ^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\test\client.py", line 499, in post
+    return self.generic(
+           ^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\test\client.py", line 671, in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\test\client.py", line 1090, in request
+    self.check_exception(response)
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\test\client.py", line 805, in check_exception
+    raise exc_value
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\Documents\VetGestion_revision\VetGestion_U2\app\vetgestion\permisos.py", line 233, in envoltura
+    return vista(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\X1\Documents\VetGestion_revision\VetGestion_U2\app\vetgestion\views.py", line 401, in usuario_crear
+    if request.method == "POST" and form.is_valid():
+                                    ^^^^^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\forms\forms.py", line 206, in is_valid
+    return self.is_bound and not self.errors
+                                 ^^^^^^^^^^^
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\forms\forms.py", line 201, in errors
+    self.full_clean()
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\forms\forms.py", line 338, in full_clean
+    self._clean_form()
+  File "C:\Users\X1\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\forms\forms.py", line 354, in _clean_form
+    cleaned_data = self.clean()
+                   ^^^^^^^^^^^^
+  File "C:\Users\X1\Documents\VetGestion_revision\VetGestion_U2\app\vetgestion\forms.py", line 109, in clean
+    if len(datos.get(nombre, "")) > maximo:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: object of type 'NoneType' has no len()
+
+----------------------------------------------------------------------
+Ran 127 tests in 233.773s
+
+FAILED (errors=1)
+Destroying test database for alias 'default' ('test_vetgestion_es4_20261211')...
+

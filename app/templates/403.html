@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Acceso restringido · VetGestión</title>
+    <style>
+        body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f5f7fa; color: #1a2027; }
+        main { max-width: 34rem; margin: 12vh auto; padding: 2.5rem; background: #fff;
+               border: 1px solid #e2e8f0; border-radius: .75rem; text-align: center; }
+        h1 { font-size: 1.5rem; margin: 0 0 .5rem; }
+        p { color: #5a6672; line-height: 1.5; }
+        a.btn { display: inline-block; margin-top: 1.5rem; padding: .6rem 1.2rem;
+                background: #1b5e20; color: #fff; border-radius: .5rem; text-decoration: none; }
+        .codigo { font-size: .8rem; letter-spacing: .1em; color: #98a2b3; }
+    </style>
+</head>
+<body>
+<main>
+    <p class="codigo">ERROR 403</p>
+    <h1>No tiene permiso para ver esta información</h1>
+    <p>
+        Su sesión está iniciada, pero el rol asignado no incluye este recurso.
+        Si cree que se trata de un error, solicite al administrador que revise
+        su rol en la pantalla de usuarios y roles.
+    </p>
+    <p class="codigo">
+        Este intento quedó registrado en la bitácora de auditoría.
+    </p>
+    <a class="btn" href="/">Volver al panel</a>
+</main>
+</body>
+</html>

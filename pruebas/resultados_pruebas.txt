@@ -1,0 +1,111 @@
+VetGestion - Evidencia de ejecucion de pruebas
+===============================================
+Proyecto : TIHI42 Unidad 2 - Clinica Veterinaria 5 de Abril
+Fecha    : 25/09/2026
+Comando  : python manage.py test vetgestion -v 2
+Base     : PostgreSQL 17 en 127.0.0.1:5433 (plantilla template_vetgestion)
+Nota     : la plantilla se regenera con el esquema, los 6 procedimientos, los
+           2 disparadores, los permisos del rol y las 19 migraciones aplicadas.
+python : Creating test database for alias 'default' ('test_vetgestion')...
+test_el_disparador_rechaza_atencion_en_mascota_inactiva 
+(vetgestion.tests.test_servicios.PruebaDisparadores.test_el_disparador_rechaza_atencion_en_mascota_inactiva) ... ok
+test_el_disparador_registra_el_usuario_de_la_sesion 
+(vetgestion.tests.test_servicios.PruebaDisparadores.test_el_disparador_registra_el_usuario_de_la_sesion) ... ok
+test_el_disparador_registra_la_creacion_de_citas 
+(vetgestion.tests.test_servicios.PruebaDisparadores.test_el_disparador_registra_la_creacion_de_citas) ... ok
+test_omite_horarios_ocupados_por_el_profesional 
+(vetgestion.tests.test_servicios.PruebaDisponibilidad.test_omite_horarios_ocupados_por_el_profesional) ... ok
+test_existen_las_vistas_de_apoyo (vetgestion.tests.test_servicios.PruebaEsquema.test_existen_las_vistas_de_apoyo) ... 
+ok
+test_existen_todas_las_tablas_del_dominio 
+(vetgestion.tests.test_servicios.PruebaEsquema.test_existen_todas_las_tablas_del_dominio) ... ok
+test_los_datos_de_prueba_estan_cargados 
+(vetgestion.tests.test_servicios.PruebaEsquema.test_los_datos_de_prueba_estan_cargados) ... ok
+test_los_tres_roles_del_proyecto_existen 
+(vetgestion.tests.test_servicios.PruebaEsquema.test_los_tres_roles_del_proyecto_existen) ... ok
+test_busqueda_de_mascotas_encuentra_por_propietario 
+(vetgestion.tests.test_servicios.PruebaHistorialYReportes.test_busqueda_de_mascotas_encuentra_por_propietario) ... ok
+test_busqueda_ignora_textos_muy_cortos 
+(vetgestion.tests.test_servicios.PruebaHistorialYReportes.test_busqueda_ignora_textos_muy_cortos) ... ok
+test_historial_consolida_atenciones_y_vacunas 
+(vetgestion.tests.test_servicios.PruebaHistorialYReportes.test_historial_consolida_atenciones_y_vacunas) ... ok
+test_historial_de_una_mascota_sin_antecedentes 
+(vetgestion.tests.test_servicios.PruebaHistorialYReportes.test_historial_de_una_mascota_sin_antecedentes) ... ok
+test_resumen_clinica_cuadra_con_las_tablas 
+(vetgestion.tests.test_servicios.PruebaHistorialYReportes.test_resumen_clinica_cuadra_con_las_tablas) ... ok
+test_resumen_clinica_filtra_por_periodo 
+(vetgestion.tests.test_servicios.PruebaHistorialYReportes.test_resumen_clinica_filtra_por_periodo) ... ok
+test_vacunas_por_vencer_respeta_el_plazo_indicado 
+(vetgestion.tests.test_servicios.PruebaHistorialYReportes.test_vacunas_por_vencer_respeta_el_plazo_indicado) ... ok
+test_agenda_una_cita_nueva_y_devuelve_su_identificador 
+(vetgestion.tests.test_servicios.PruebaRegistrarCita.test_agenda_una_cita_nueva_y_devuelve_su_identificador) ... ok
+test_permite_una_cita_justo_al_terminar_la_anterior 
+(vetgestion.tests.test_servicios.PruebaRegistrarCita.test_permite_una_cita_justo_al_terminar_la_anterior) ... ok
+test_rechaza_una_cita_con_horario_solapado 
+(vetgestion.tests.test_servicios.PruebaRegistrarCita.test_rechaza_una_cita_con_horario_solapado) ... ok
+test_rechaza_una_cita_para_una_mascota_inexistente 
+(vetgestion.tests.test_servicios.PruebaRegistrarCita.test_rechaza_una_cita_para_una_mascota_inexistente) ... ok
+test_rechaza_una_duracion_inferior_al_minimo 
+(vetgestion.tests.test_servicios.PruebaRegistrarCita.test_rechaza_una_duracion_inferior_al_minimo) ... ok
+test_credenciales_invalidas_no_inician_sesion 
+(vetgestion.tests.test_vistas.PruebaAcceso.test_credenciales_invalidas_no_inician_sesion) ... ok
+test_sesion_iniciada_llega_al_panel (vetgestion.tests.test_vistas.PruebaAcceso.test_sesion_iniciada_llega_al_panel) 
+... ok
+test_visitante_es_derivado_al_formulario_de_ingreso 
+(vetgestion.tests.test_vistas.PruebaAcceso.test_visitante_es_derivado_al_formulario_de_ingreso) ... ok
+test_agenda_una_cita_disponible (vetgestion.tests.test_vistas.PruebaAgenda.test_agenda_una_cita_disponible) ... ok
+test_cambia_el_estado_de_una_cita (vetgestion.tests.test_vistas.PruebaAgenda.test_cambia_el_estado_de_una_cita) ... ok
+test_la_agenda_ignora_una_fecha_invalida 
+(vetgestion.tests.test_vistas.PruebaAgenda.test_la_agenda_ignora_una_fecha_invalida) ... ok
+test_la_agenda_muestra_las_citas_de_la_fecha 
+(vetgestion.tests.test_vistas.PruebaAgenda.test_la_agenda_muestra_las_citas_de_la_fecha) ... ok
+test_muestra_el_error_de_horario_ocupado 
+(vetgestion.tests.test_vistas.PruebaAgenda.test_muestra_el_error_de_horario_ocupado) ... ok
+test_busca_mascotas_por_nombre_de_propietario 
+(vetgestion.tests.test_vistas.PruebaConsultas.test_busca_mascotas_por_nombre_de_propietario) ... ok
+test_el_panel_muestra_las_citas_de_hoy 
+(vetgestion.tests.test_vistas.PruebaConsultas.test_el_panel_muestra_las_citas_de_hoy) ... ok
+test_el_reporte_filtra_por_periodo (vetgestion.tests.test_vistas.PruebaConsultas.test_el_reporte_filtra_por_periodo) 
+... ok
+test_filtra_propietarios_por_texto (vetgestion.tests.test_vistas.PruebaConsultas.test_filtra_propietarios_por_texto) 
+... ok
+test_la_bitacora_muestra_los_movimientos 
+(vetgestion.tests.test_vistas.PruebaConsultas.test_la_bitacora_muestra_los_movimientos) ... ok
+test_la_ficha_muestra_el_historial_consolidado 
+(vetgestion.tests.test_vistas.PruebaConsultas.test_la_ficha_muestra_el_historial_consolidado) ... ok
+test_una_ficha_inexistente_responde_404 
+(vetgestion.tests.test_vistas.PruebaConsultas.test_una_ficha_inexistente_responde_404) ... ok
+test_administrador_accede_a_los_reportes 
+(vetgestion.tests.test_vistas.PruebaPermisos.test_administrador_accede_a_los_reportes) ... ok
+test_el_administrador_cambia_el_rol_de_un_usuario 
+(vetgestion.tests.test_vistas.PruebaPermisos.test_el_administrador_cambia_el_rol_de_un_usuario) ... ok
+test_recepcion_no_accede_a_los_reportes 
+(vetgestion.tests.test_vistas.PruebaPermisos.test_recepcion_no_accede_a_los_reportes) ... ok
+test_recepcion_no_registra_una_atencion_clinica 
+(vetgestion.tests.test_vistas.PruebaPermisos.test_recepcion_no_registra_una_atencion_clinica) ... ok
+test_veterinario_no_administra_los_usuarios 
+(vetgestion.tests.test_vistas.PruebaPermisos.test_veterinario_no_administra_los_usuarios) ... ok
+test_rechaza_un_rut_invalido (vetgestion.tests.test_vistas.PruebaRegistroDeDatos.test_rechaza_un_rut_invalido) ... ok
+test_rechaza_una_vacuna_con_proxima_dosis_anterior 
+(vetgestion.tests.test_vistas.PruebaRegistroDeDatos.test_rechaza_una_vacuna_con_proxima_dosis_anterior) ... ok
+test_registra_un_propietario_desde_el_formulario 
+(vetgestion.tests.test_vistas.PruebaRegistroDeDatos.test_registra_un_propietario_desde_el_formulario) ... ok
+test_registra_una_atencion_clinica_como_veterinario 
+(vetgestion.tests.test_vistas.PruebaRegistroDeDatos.test_registra_una_atencion_clinica_como_veterinario) ... ok
+test_registra_una_mascota (vetgestion.tests.test_vistas.PruebaRegistroDeDatos.test_registra_una_mascota) ... ok
+test_registra_una_vacuna_con_proxima_dosis 
+(vetgestion.tests.test_vistas.PruebaRegistroDeDatos.test_registra_una_vacuna_con_proxima_dosis) ... ok
+----------------------------------------------------------------------
+Ran 46 tests in 80.088s
+OK
+Destroying test database for alias 'default' ('test_vetgestion')...
+Found 46 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: admin, auth, contenttypes, sessions, vetgestion
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  No migrations to apply.
+System check identified no issues (0 silenced).

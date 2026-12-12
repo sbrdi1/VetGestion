@@ -1,0 +1,48 @@
+﻿@startuml componentes
+' Figura 3. Diagrama de componentes propuesto.
+skinparam shadowing false
+skinparam linetype ortho
+skinparam rectangleBorderColor #37474F
+skinparam rectangleBackgroundColor #ECEFF1
+
+rectangle "Cliente\n(navegador)" as Cliente <<nodo>>
+
+rectangle "Presentacion" {
+  rectangle "URLs y vistas\n(controladores)" as Vistas
+  rectangle "Formularios\n(validacion de entrada)" as Formularios
+  rectangle "Plantillas HTML\n(panel, agenda, ficha...)" as Plantillas
+}
+
+rectangle "Dominio" {
+  rectangle "Servicios de la aplicacion\n(servicios.py)" as Servicios
+  rectangle "Modelos Django\n(ORM y reglas de negocio)" as Modelos
+}
+
+rectangle "Persistencia" {
+  rectangle "Procedimientos almacenados\n(sp_registrar_cita, sp_resumen_clinica...)" as SP
+  rectangle "Disparadores\\n(auditoria_cita, validacion_atencion)" as Trg
+  database "PostgreSQL 17" as DB {
+    rectangle "Tablas del dominio" as Tablas
+    rectangle "Vistas de apoyo\n(vw_historial_completo, vw_citas_agenda...)" as VistasBD
+  }
+}
+
+rectangle "Infraestructura" {
+  rectangle "Archivos estaticos\n(Bootstrap 5 y CSS propios)" as Estaticos
+  rectangle "Configuracion\n(settings y .env)" as Config
+}
+
+Cliente --> Vistas : HTTP
+Vistas --> Formularios
+Vistas --> Plantillas
+Vistas --> Servicios
+Servicios --> Modelos
+Modelos --> SP : consultas parametrizadas
+SP --> Trg
+SP --> Tablas
+Trg --> Tablas
+VistasBD --> Tablas
+Vistas --> Estaticos
+Config --> Vistas
+Config --> Servicios
+@enduml

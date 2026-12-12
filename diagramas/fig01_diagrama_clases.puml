@@ -1,0 +1,116 @@
+@startuml diagrama_clases
+' Figura 1. Diagrama de clases del dominio VetGestion (UML de clase).
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+hide circle
+
+class Usuario {
+  +id : int
+  +usuario : str
+  +nombre_completo : str
+  +email : str
+  +telefono : str
+  +es_administrador : bool
+  +es_veterinario : bool
+  +es_recepcion : bool
+  +activo : bool
+  +fecha_ingreso : date
+  +set_password(contrasena) : void
+  +autenticar(usuario, contrasena) : bool
+}
+
+class Propietario {
+  +id : int
+  +rut : str
+  +nombre : str
+  +apellido : str
+  +telefono : str
+  +email : str
+  +direccion : str
+  +nombre_completo : str
+}
+
+class Profesional {
+  +id : int
+  +registro_profesional : str
+  +especialidad : str
+  +nombre_completo : str
+}
+
+class Mascota {
+  +id : int
+  +nombre : str
+  +especie : str
+  +raza : str
+  +sexo : str
+  +fecha_nacimiento : date
+  +peso_kg : decimal
+  +color : str
+  +esterilizado : bool
+  +estado : str
+  +edad : str
+}
+
+class EstadoCita {
+  +id : int
+  +nombre : str
+  +color : str
+}
+
+class Cita {
+  +id : int
+  +fecha : date
+  +hora : time
+  +duracion_min : int
+  +motivo : str
+  +observaciones : str
+  +estado : str
+  +creado_en : datetime
+  +atiende() : bool
+}
+
+class Atencion {
+  +id : int
+  +fecha : date
+  +diagnostico : str
+  +tratamiento : str
+  +peso_kg : decimal
+  +medicamento : str
+  +observaciones : str
+}
+
+class Vacuna {
+  +id : int
+  +nombre : str
+  +laboratorio : str
+  +lote : str
+  +fecha_aplicacion : date
+  +proxima_dosis : date
+  +estado : str
+}
+
+Usuario <|-- Profesional
+Propietario "1" *-- "1..*" Mascota : registra
+Mascota "1" *-- "0..*" Cita : agenda
+Mascota "1" *-- "0..*" Atencion : recibe
+Mascota "1" *-- "0..*" Vacuna : recibe
+Profesional "0..1" o-- "0..*" Cita : atiende
+EstadoCita "1" o-- "0..*" Cita : clasifica
+Profesional "0..1" o-- "0..*" Atencion : realiza
+Profesional "0..1" o-- "0..*" Vacuna : aplica
+
+note right of Mascota
+  Toda mascota pertenece a un propietario
+  y tiene un estado (activa / inactiva).
+  La inactivacion impide registrar
+  atenciones y citas nuevas.
+end note
+
+note bottom of Cita
+  El solapamiento de horas del profesional
+  se valida en PostgreSQL dentro del
+  procedimiento sp_registrar_cita, que
+  compara rangos con OVERLAPS e ignora
+  los estados Cancelada y No asistio.
+end note
+@enduml

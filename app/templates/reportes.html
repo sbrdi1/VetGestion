@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block titulo %}Reportes · VetGestión{% endblock %}
+{% block contenido %}
+
+<div class="mb-4">
+    <h1 class="h3 mb-1">Reportes administrativos</h1>
+    <p class="migas mb-0">Indicadores calculados por el procedimiento <code>sp_resumen_clinica</code></p>
+</div>
+
+<div class="tarjeta p-3 mb-3">
+    <form method="get" class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label" for="desde">Desde</label>
+            <input type="date" name="desde" id="desde" class="form-control" value="{{ desde|default:'' }}">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label" for="hasta">Hasta</label>
+            <input type="date" name="hasta" id="hasta" class="form-control" value="{{ hasta|default:'' }}">
+        </div>
+        <div class="col-md-4 d-grid">
+            <button class="btn btn-primario" type="submit">Calcular indicadores</button>
+        </div>
+    </form>
+    <p class="small text-secondary mt-2 mb-0">
+        Sin fechas, el reporte considera todo el historial registrado.
+    </p>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-6 col-lg">
+        <div class="tarjeta p-3 h-100 text-center">
+            <h6>Mascotas</h6>
+            <div class="cifra">{{ resumen.total_mascotas|default:0 }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg">
+        <div class="tarjeta p-3 h-100 text-center">
+            <h6>Propietarios</h6>
+            <div class="cifra">{{ resumen.total_propietarios|default:0 }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg">
+        <div class="tarjeta p-3 h-100 text-center">
+            <h6>Citas</h6>
+            <div class="cifra">{{ resumen.total_citas|default:0 }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg">
+        <div class="tarjeta p-3 h-100 text-center">
+            <h6>Atenciones</h6>
+            <div class="cifra">{{ resumen.total_atenciones|default:0 }}</div>
+        </div>
+    </div>
+    <div class="col-12 col-lg">
+        <div class="tarjeta p-3 h-100 text-center">
+            <h6>Vacunas</h6>
+            <div class="cifra">{{ resumen.total_vacunas|default:0 }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-4">
+        <div class="tarjeta p-3 h-100">
+            <h2 class="h6 mb-3">Citas por estado</h2>
+            {% for fila in por_estado %}
+                <div class="d-flex justify-content-between border-bottom py-1">
+                    <span class="badge text-bg-{{ fila.estado__color }}">{{ fila.estado__nombre }}</span>
+                    <span class="fw-semibold">{{ fila.total }}</span>
+                </div>
+            {% empty %}
+                <p class="small text-secondary mb-0">Sin citas registradas.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="tarjeta p-3 h-100">
+            <h2 class="h6 mb-3">Atenciones por profesional</h2>
+            {% for fila in por_profesional %}
+                <div class="d-flex justify-content-between border-bottom py-1">
+                    <span>{{ fila.profesional__nombre }} {{ fila.profesional__apellido }}</span>
+                    <span class="fw-semibold">{{ fila.total }}</span>
+                </div>
+            {% empty %}
+                <p class="small text-secondary mb-0">Sin atenciones registradas.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="tarjeta p-3 h-100">
+            <h2 class="h6 mb-3">Mascotas por especie</h2>
+            {% for fila in por_especie %}
+                <div class="d-flex justify-content-between border-bottom py-1">
+                    <span>{{ fila.especie__nombre }}</span>
+                    <span class="fw-semibold">{{ fila.total }}</span>
+                </div>
+            {% empty %}
+                <p class="small text-secondary mb-0">Sin mascotas registradas.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

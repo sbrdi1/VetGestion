@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block titulo %}Mascotas · VetGestión{% endblock %}
+{% block contenido %}
+
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+    <div>
+        <h1 class="h3 mb-1">Mascotas</h1>
+        <p class="migas mb-0">Fichas, búsqueda y resultados de la clínica</p>
+    </div>
+    <a href="{% url 'mascota_nueva' %}" class="btn btn-primario">+ Nueva mascota</a>
+</div>
+
+<div class="tarjeta p-3 mb-3">
+    <form method="get" class="row g-2">
+        <div class="col-md-9">
+            <input type="text" name="q" class="form-control" value="{{ q }}"
+                   placeholder="Buscar por mascota, propietario, raza o microchip">
+        </div>
+        <div class="col-md-3 d-grid">
+            <button class="btn btn-outline-primary" type="submit">Buscar ficha</button>
+        </div>
+    </form>
+    {% if q %}
+        <p class="small text-secondary mt-2 mb-0">
+            Búsqueda ejecutada con el procedimiento almacenado <code>sp_buscar_mascotas</code>.
+        </p>
+    {% endif %}
+</div>
+
+{% if q %}
+    <div class="tarjeta p-3 mb-3">
+        <h2 class="h6 mb-3">Resultados de la búsqueda</h2>
+        <div class="table-responsive">
+            <table class="table tabla mb-0">
+                <thead>
+                <tr>
+                    <th>Mascota</th>
+                    <th>Especie</th>
+                    <th>Propietario</th>
+                    <th>Teléfono</th>
+                    <th>Última cita</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for resultado in resultados %}
+                    <tr>
+                        <td class="fw-semibold">{{ resultado.mascota }}</td>
+                        <td>{{ resultado.especie }}</td>
+                        <td>{{ resultado.propietario }}</td>
+                        <td>{{ resultado.telefono }}</td>
+                        <td>{{ resultado.ultima_cita|date:"d/m/Y"|default:"Sin citas" }}</td>
+                        <td class="text-end">
+                            {% if es_veterinario or es_admin %}
+                                <a class="btn btn-sm btn-primario" href="{% url 'ficha' resultado.mascota_id %}">Abrir ficha</a>
+                            {% else %}
+                                <span class="small text-secondary">Solo veterinario</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-secondary py-4">
+                            No se encontraron coincidencias para “{{ q }}”.
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endif %}
+
+<div class="tarjeta p-3">
+    <h2 class="h6 mb-3">Fichas registradas</h2>
+    <div class="table-responsive">
+        <table class="table tabla mb-0">
+            <thead>
+            <tr>
+                <th>Mascota</th>
+                <th>Especie / raza</th>
+                <th>Propietario</th>
+                <th>Edad</th>
+                <th>Peso</th>
+                <th class="text-end">Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for mascota in mascotas %}
+                <tr>
+                    <td class="fw-semibold">{{ mascota.nombre }}</td>
+                    <td>{{ mascota.especie.nombre }} · {{ mascota.raza|default:"—" }}</td>
+                    <td>{{ mascota.propietario }}</td>
+                    <td>{{ mascota.edad_legible }}</td>
+                    <td>{% if mascota.peso_kg %}{{ mascota.peso_kg }} kg{% else %}—{% endif %}</td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-secondary"
+                           href="{% url 'mascota_editar' mascota.id %}">Editar</a>
+                        {% if es_veterinario or es_admin %}
+                            <a class="btn btn-sm btn-primario" href="{% url 'ficha' mascota.id %}">Ficha</a>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center text-secondary py-4">Aún no hay mascotas registradas.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

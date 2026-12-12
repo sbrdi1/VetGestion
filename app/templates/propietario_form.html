@@ -1,0 +1,27 @@
+﻿{% extends "base.html" %}
+{% block titulo %}Propietario · VetGestión{% endblock %}
+{% block contenido %}
+
+<div class="mb-4">
+    <p class="migas mb-1"><a href="{% url 'propietarios' %}" class="text-decoration-none">Volver</a></p>
+    <h1 class="h3 mb-0">Registro de propietario</h1>
+</div>
+
+<div class="row">
+    <div class="col-lg-7">
+        <div class="tarjeta p-4">
+            <form method="post" novalidate>
+                {% csrf_token %}
+                {% include "_formulario.html" %}
+                <div class="d-flex gap-2 mt-4">
+                    <button class="btn btn-primario" type="submit">Guardar propietario</button>
+                    <a class="btn btn-outline-secondary" href="{% url 'propietarios' %}">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock %}

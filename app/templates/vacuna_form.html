@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block titulo %}Registrar vacuna · VetGestión{% endblock %}
+{% block contenido %}
+
+<div class="mb-4">
+    <p class="migas mb-1"><a href="{% url 'ficha' mascota.id %}" class="text-decoration-none">Volver a la ficha</a></p>
+    <h1 class="h3 mb-1">Aplicación de vacuna en {{ mascota.nombre }}</h1>
+    <p class="migas mb-0">{{ mascota.especie.nombre }} · {{ mascota.propietario }}</p>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="tarjeta p-4">
+            <form method="post" novalidate>
+                {% csrf_token %}
+                {% include "_formulario.html" %}
+                <div class="d-flex gap-2 mt-4">
+                    <button class="btn btn-primario" type="submit">Guardar vacuna</button>
+                    <a class="btn btn-outline-secondary" href="{% url 'ficha' mascota.id %}">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="tarjeta p-4">
+            <h2 class="h6 mb-3">Seguimiento</h2>
+            <p class="small text-secondary mb-0">
+                Al informar la próxima dosis, la mascota aparece en el panel general y en el reporte
+                de vacunas por vencer dentro de los 30 días siguientes.
+            </p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,67 @@
+[
+  {
+    "comando": [
+      "python.exe",
+      "manage.py",
+      "check"
+    ],
+    "exit_code": 0,
+    "salida": "System check identified no issues (0 silenced).\n"
+  },
+  {
+    "comando": [
+      "python.exe",
+      "manage.py",
+      "makemigrations",
+      "--check",
+      "--dry-run"
+    ],
+    "exit_code": 0,
+    "salida": "No changes detected\n"
+  },
+  {
+    "comando": [
+      "python.exe",
+      "manage.py",
+      "collectstatic",
+      "--noinput"
+    ],
+    "exit_code": 0,
+    "salida": "\n0 static files copied to 'C:\\Users\\X1\\Documents\\VetGestion_revision\\VetGestion_U2\\app\\staticfiles', 131 unmodified.\n"
+  },
+  {
+    "comando": [
+      "python.exe",
+      "C:\\Users\\X1\\Documents\\VetGestion_revision\\VetGestion_U2\\deploy\\backup_database.py"
+    ],
+    "exit_code": 0,
+    "salida": "Respaldo creado y cat�logo verificado: vetgestion_20261212T001746Z_f49b0a54.dump\n"
+  },
+  {
+    "comando": [
+      "bash.exe",
+      "-n",
+      "C:\\Users\\X1\\Documents\\VetGestion_revision\\VetGestion_U2\\deploy\\backup.sh"
+    ],
+    "exit_code": 0,
+    "salida": ""
+  },
+  {
+    "comando": [
+      "bash.exe",
+      "-n",
+      "C:\\Users\\X1\\Documents\\VetGestion_revision\\VetGestion_U2\\deploy\\deploy.sh"
+    ],
+    "exit_code": 0,
+    "salida": ""
+  },
+  {
+    "comando": [
+      "bash.exe",
+      "-n",
+      "C:\\Users\\X1\\Documents\\VetGestion_revision\\VetGestion_U2\\deploy\\install.sh"
+    ],
+    "exit_code": 0,
+    "salida": ""
+  }
+]

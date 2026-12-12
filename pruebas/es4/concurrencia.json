@@ -1,0 +1,10 @@
+{
+  "base": "vetgestion_es4_qa_20261211",
+  "sesiones": 2,
+  "resultados": [
+    "confirmada",
+    "rechazada_solapamiento"
+  ],
+  "reservas_persistidas": 1,
+  "aprobado": true
+}

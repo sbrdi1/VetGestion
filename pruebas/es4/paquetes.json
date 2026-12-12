@@ -1,0 +1,19 @@
+{
+  "fecha_utc": "2026-12-12T04:23:47.245178+00:00",
+  "resultados": [
+    {
+      "paquete": "VetGestion_Entrega_ES4.zip",
+      "extraccion_segura": true,
+      "sin_env_real": true,
+      "check_deploy_exit": 0,
+      "salida": "System check identified no issues (0 silenced).\n"
+    },
+    {
+      "paquete": "VetGestion_Despliegue_VPS_Cris.zip",
+      "extraccion_segura": true,
+      "sin_env_real": true,
+      "check_deploy_exit": 0,
+      "salida": "System check identified no issues (0 silenced).\n"
+    }
+  ]
+}

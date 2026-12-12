@@ -1,0 +1,35 @@
+@startuml actividad_agendar_cita
+' Figura 5. Actividad de agendamiento de una cita.
+skinparam shadowing false
+start
+:Recepcionista selecciona "Agendar cita";
+:Elige la fecha en la agenda;
+:Revisa los horarios del profesional;
+if (Hay horario disponible?) then (Si)
+  :Selecciona hora y duracion;
+  :Elige mascota y motivo de la consulta;
+  if (Mascota activa?) then (Si)
+    :Envia el formulario;
+    :El procedimiento sp_agendar_cita
+    valida la disponibilidad;
+    if (Choque de horario?) then (No)
+      :Se registra la cita en estado Agendada;
+      :El disparador registra
+      el usuario en la bitacora;
+      :Se muestra la confirmacion
+      con el resumen de la cita;
+      :La recepcion confirma
+      o cancela la cita;
+    else (Si)
+      :Se informa el horario ocupado;
+    endif
+  else (No)
+    :Se informa que la mascota esta inactiva;
+  endif
+  stop
+else (No)
+  :Se sugiere cambiar de profesional
+  o de fecha;
+  stop
+endif
+@enduml

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Nuevo usuario · VetGestión{% endblock %}
+{% block contenido %}
+<h1 class="h3">Nuevo usuario</h1>
+<p class="text-secondary">Los campos con * son obligatorios. El rol veterinario crea su perfil profesional automáticamente.</p>
+<form method="post" class="tarjeta p-3" style="max-width:720px">
+    {% csrf_token %}
+    {% include "_formulario.html" %}
+    <button class="btn btn-primario" type="submit">Crear usuario</button>
+    <a class="btn btn-outline-secondary" href="{% url 'usuarios' %}">Volver</a>
+</form>
+{% endblock %}

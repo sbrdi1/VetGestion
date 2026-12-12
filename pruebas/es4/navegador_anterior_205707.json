@@ -1,0 +1,608 @@
+{
+  "fecha_utc": "2026-12-11T23:50:58.998224+00:00",
+  "url_local": "http://127.0.0.1:8014",
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "page_errors": [],
+  "network_failures": [],
+  "http_errors": [],
+  "pantallas": [
+    {
+      "rol": "admin",
+      "ruta": "/",
+      "status": 200,
+      "titulo": "Panel general · VetGestión"
+    },
+    {
+      "rol": "admin",
+      "ruta": "/propietarios/",
+      "status": 200,
+      "titulo": "Propietarios · VetGestión"
+    },
+    {
+      "rol": "admin",
+      "ruta": "/mascotas/",
+      "status": 200,
+      "titulo": "Mascotas · VetGestión"
+    },
+    {
+      "rol": "admin",
+      "ruta": "/agenda/",
+      "status": 200,
+      "titulo": "Agenda · VetGestión"
+    },
+    {
+      "rol": "admin",
+      "ruta": "/propietarios/nuevo/",
+      "status": 200,
+      "titulo": "Propietario · VetGestión"
+    },
+    {
+      "rol": "admin",
+      "ruta": "/mascotas/nueva/",
+      "status": 200,
+      "titulo": "Mascota · VetGestión"
+    },
+    {
+      "rol": "admin",
+      "ruta": "/agenda/nueva/",
+      "status": 200,
+      "titulo": "Agendar cita · VetGestión"
+    },
+    {
+      "rol": "admin",
+      "ruta": "/reportes/",
+      "status": 200,
+      "titulo": "Reportes · VetGestión"
+    },
+    {
+      "rol": "admin",
+      "ruta": "/usuarios/",
+      "status": 200,
+      "titulo": "Usuarios y roles · VetGestión"
+    },
+    {
+      "rol": "admin",
+      "ruta": "/usuarios/nuevo/",
+      "status": 200,
+      "titulo": "Nuevo usuario · VetGestión"
+    },
+    {
+      "rol": "admin",
+      "ruta": "/actividad/",
+      "status": 200,
+      "titulo": "Auditoría · VetGestión"
+    },
+    {
+      "rol": "admin",
+      "ruta": "/ficha/4/",
+      "status": 200,
+      "titulo": "Ficha de Luna · VetGestión"
+    },
+    {
+      "rol": "admin",
+      "ruta": "/ficha/4/atencion/",
+      "status": 200,
+      "titulo": "Registrar atención · VetGestión"
+    },
+    {
+      "rol": "admin",
+      "ruta": "/ficha/4/vacuna/",
+      "status": 200,
+      "titulo": "Registrar vacuna · VetGestión"
+    },
+    {
+      "rol": "recepcion",
+      "ruta": "/",
+      "status": 200,
+      "titulo": "Panel general · VetGestión"
+    },
+    {
+      "rol": "recepcion",
+      "ruta": "/propietarios/",
+      "status": 200,
+      "titulo": "Propietarios · VetGestión"
+    },
+    {
+      "rol": "recepcion",
+      "ruta": "/mascotas/",
+      "status": 200,
+      "titulo": "Mascotas · VetGestión"
+    },
+    {
+      "rol": "recepcion",
+      "ruta": "/agenda/",
+      "status": 200,
+      "titulo": "Agenda · VetGestión"
+    },
+    {
+      "rol": "recepcion",
+      "ruta": "/propietarios/nuevo/",
+      "status": 200,
+      "titulo": "Propietario · VetGestión"
+    },
+    {
+      "rol": "recepcion",
+      "ruta": "/mascotas/nueva/",
+      "status": 200,
+      "titulo": "Mascota · VetGestión"
+    },
+    {
+      "rol": "recepcion",
+      "ruta": "/agenda/nueva/",
+      "status": 200,
+      "titulo": "Agendar cita · VetGestión"
+    },
+    {
+      "rol": "veterinario",
+      "ruta": "/",
+      "status": 200,
+      "titulo": "Panel general · VetGestión"
+    },
+    {
+      "rol": "veterinario",
+      "ruta": "/propietarios/",
+      "status": 200,
+      "titulo": "Propietarios · VetGestión"
+    },
+    {
+      "rol": "veterinario",
+      "ruta": "/mascotas/",
+      "status": 200,
+      "titulo": "Mascotas · VetGestión"
+    },
+    {
+      "rol": "veterinario",
+      "ruta": "/agenda/",
+      "status": 200,
+      "titulo": "Agenda · VetGestión"
+    },
+    {
+      "rol": "veterinario",
+      "ruta": "/propietarios/nuevo/",
+      "status": 200,
+      "titulo": "Propietario · VetGestión"
+    },
+    {
+      "rol": "veterinario",
+      "ruta": "/mascotas/nueva/",
+      "status": 200,
+      "titulo": "Mascota · VetGestión"
+    },
+    {
+      "rol": "veterinario",
+      "ruta": "/agenda/nueva/",
+      "status": 200,
+      "titulo": "Agendar cita · VetGestión"
+    },
+    {
+      "rol": "veterinario",
+      "ruta": "/ficha/4/",
+      "status": 200,
+      "titulo": "Ficha de Luna · VetGestión"
+    },
+    {
+      "rol": "veterinario",
+      "ruta": "/ficha/4/atencion/",
+      "status": 200,
+      "titulo": "Registrar atención · VetGestión"
+    },
+    {
+      "rol": "veterinario",
+      "ruta": "/ficha/4/vacuna/",
+      "status": 200,
+      "titulo": "Registrar vacuna · VetGestión"
+    }
+  ],
+  "responsive": [
+    {
+      "rol": "admin",
+      "ruta": "/",
+      "width": 360,
+      "viewport": 360,
+      "document": 360,
+      "main": 360,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/propietarios/",
+      "width": 360,
+      "viewport": 360,
+      "document": 360,
+      "main": 360,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/mascotas/",
+      "width": 360,
+      "viewport": 360,
+      "document": 360,
+      "main": 360,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/agenda/",
+      "width": 360,
+      "viewport": 360,
+      "document": 360,
+      "main": 360,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/usuarios/",
+      "width": 360,
+      "viewport": 360,
+      "document": 360,
+      "main": 360,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/usuarios/nuevo/",
+      "width": 360,
+      "viewport": 360,
+      "document": 360,
+      "main": 360,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/reportes/",
+      "width": 360,
+      "viewport": 360,
+      "document": 360,
+      "main": 360,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/ficha/4/",
+      "width": 360,
+      "viewport": 360,
+      "document": 360,
+      "main": 360,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "main": 390,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/propietarios/",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "main": 390,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/mascotas/",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "main": 390,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/agenda/",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "main": 390,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/usuarios/",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "main": 390,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/usuarios/nuevo/",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "main": 390,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/reportes/",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "main": 390,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/ficha/4/",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "main": 390,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/",
+      "width": 768,
+      "viewport": 768,
+      "document": 768,
+      "main": 768,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/propietarios/",
+      "width": 768,
+      "viewport": 768,
+      "document": 768,
+      "main": 768,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/mascotas/",
+      "width": 768,
+      "viewport": 768,
+      "document": 768,
+      "main": 768,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/agenda/",
+      "width": 768,
+      "viewport": 768,
+      "document": 768,
+      "main": 768,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/usuarios/",
+      "width": 768,
+      "viewport": 768,
+      "document": 768,
+      "main": 768,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/usuarios/nuevo/",
+      "width": 768,
+      "viewport": 768,
+      "document": 768,
+      "main": 768,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/reportes/",
+      "width": 768,
+      "viewport": 768,
+      "document": 768,
+      "main": 768,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/ficha/4/",
+      "width": 768,
+      "viewport": 768,
+      "document": 768,
+      "main": 768,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "main": 1200,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/propietarios/",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "main": 1200,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/mascotas/",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "main": 1200,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/agenda/",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "main": 1200,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/usuarios/",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "main": 1200,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/usuarios/nuevo/",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "main": 1200,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/reportes/",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "main": 1200,
+      "sin_desborde": true
+    },
+    {
+      "rol": "admin",
+      "ruta": "/ficha/4/",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "main": 1200,
+      "sin_desborde": true
+    },
+    {
+      "rol": "recepcion",
+      "ruta": "/",
+      "width": 360,
+      "viewport": 360,
+      "document": 360,
+      "main": 360,
+      "sin_desborde": true
+    },
+    {
+      "rol": "recepcion",
+      "ruta": "/",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "main": 390,
+      "sin_desborde": true
+    },
+    {
+      "rol": "recepcion",
+      "ruta": "/",
+      "width": 768,
+      "viewport": 768,
+      "document": 768,
+      "main": 768,
+      "sin_desborde": true
+    },
+    {
+      "rol": "recepcion",
+      "ruta": "/",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "main": 1200,
+      "sin_desborde": true
+    },
+    {
+      "rol": "veterinario",
+      "ruta": "/",
+      "width": 360,
+      "viewport": 360,
+      "document": 360,
+      "main": 360,
+      "sin_desborde": true
+    },
+    {
+      "rol": "veterinario",
+      "ruta": "/",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "main": 390,
+      "sin_desborde": true
+    },
+    {
+      "rol": "veterinario",
+      "ruta": "/",
+      "width": 768,
+      "viewport": 768,
+      "document": 768,
+      "main": 768,
+      "sin_desborde": true
+    },
+    {
+      "rol": "veterinario",
+      "ruta": "/",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "main": 1200,
+      "sin_desborde": true
+    }
+  ],
+  "flujos": [
+    "Login, navegación y logout de admin",
+    "Recepción sin enlaces clínicos en resultados de búsqueda",
+    "Alta de cita futura → agenda correcta → volver sin cancelar conserva estado → confirmación cancela",
+    "Login, navegación y logout de recepcion",
+    "Login, navegación y logout de veterinario"
+  ],
+  "login_dom": [
+    {
+      "tag": "INPUT",
+      "name": "username",
+      "text": ""
+    },
+    {
+      "tag": "INPUT",
+      "name": "password",
+      "text": ""
+    },
+    {
+      "tag": "BUTTON",
+      "name": "",
+      "text": "Ingresar al sistema"
+    }
+  ],
+  "rendimiento": [
+    {
+      "rol": "admin",
+      "repeticiones": 20,
+      "mediana_ms": 384.8622500008787,
+      "p95_ms": 515.3322000005573,
+      "max_ms": 639.4835999999486
+    },
+    {
+      "rol": "recepcion",
+      "repeticiones": 20,
+      "mediana_ms": 382.70790000024135,
+      "p95_ms": 498.6886000006052,
+      "max_ms": 509.6856999989541
+    },
+    {
+      "rol": "veterinario",
+      "repeticiones": 20,
+      "mediana_ms": 383.6963999983709,
+      "p95_ms": 461.4996999989671,
+      "max_ms": 491.48670000067796
+    }
+  ],
+  "aprobado": false
+}

@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Configuracion local con secretos
+.env
+.env.*
+*.env
+*.env.*
+.envrc
+!app/.env.example
+!deploy/.env.production.example
+
+# Credenciales privadas y claves de acceso
+.pgpass
+pgpass.conf
+.netrc
+_netrc
+.pypirc
+credentials*.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+*.kdbx
+
+# Django
+staticfiles/
+media/
+db.sqlite3
+*.sqlite
+*.sqlite3
+*.sqlite3-journal
+*.db
+*.db-journal
+*.log
+
+# PostgreSQL local: no versionar el cluster de datos
+pgsql/
+pgdata/
+*.dump
+*.partial
+*.backup
+*.bak
+*.sql.gz
+*.sql.bz2
+*.dump.gz
+informes/anteriores/
+
+# Paquetes de entrega generados
+dist/
+*.zip
+
+# Sistema operativo y editores
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/
+*.swp

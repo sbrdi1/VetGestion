@@ -1,0 +1,107 @@
+@startuml arquitectura_capas
+' Fase 1 · Definir los patrones de arquitectura de la solución
+' Arquitectura en capas de VetGestion sobre MVT (Django) y cliente-servidor.
+' Cadena: navegador -> Django -> servicios -> modelos/procedimientos -> PostgreSQL
+skinparam shadowing false
+skinparam linetype ortho
+skinparam rectangleBorderColor #37474F
+skinparam rectangleBackgroundColor #ECEFF1
+skinparam componentStyle rectangle
+
+title Arquitectura en capas - VetGestion (MVT + cliente-servidor)
+
+' ---------------------------------------------------------------- CLIENTE
+actor "Usuario" as Usuario
+rectangle "Cliente" as C1 <<navegador>> {
+  rectangle "HTML / CSS / JS\n(Bootstrap 5 local)" as Html
+}
+Usuario --> Html : interactua
+
+' ------------------------------------------------- SERVIDOR: CAPAS
+package "Servidor · Django (WSGI)" as Server {
+
+  ' Capa 1 - Presentacion
+  rectangle "1 · Presentacion" as L1 {
+    rectangle "Plantillas HTML\n(app/templates/*.html)" as Plantillas
+    rectangle "Archivos estaticos\n(app/static: CSS y Bootstrap)" as Estaticos
+  }
+
+  ' Capa 2 - Control / Aplicacion
+  rectangle "2 · Control / Aplicacion" as L2 {
+    rectangle "urls.py\n(20 patrones de URL:\n18 a vistas + 2 de Django)" as Urls
+    rectangle "views.py\n(15 funciones de vista propias\n+ 3 auxiliares privados)" as Views
+    rectangle "forms.py\n(validacion de entrada)" as Forms
+  }
+
+  ' Capa 3 - Servicios
+  rectangle "3 · Servicios" as L3 {
+    rectangle "servicios.py\n(6 funciones de negocio + ErrorNegocio)" as Servicios
+  }
+
+  ' Capa 4 - Modelo / Persistencia
+  rectangle "4 · Modelo y Persistencia" as L4 {
+    rectangle "models.py\n(12 modelos, db_table)" as Modelos
+    rectangle "ORM de Django\n(genera SQL parametrizado)" as ORM
+  }
+}
+
+' ------------------------------------------------ CAPA 5 - DATOS (BD)
+' PostgreSQL es un motor independiente: no forma parte del proceso Django.
+rectangle "5 · Datos" as L5 {
+  database "PostgreSQL 17\n(motor independiente)" as DB {
+    rectangle "12 tablas del dominio\n(3FN)" as Tablas
+    rectangle "2 vistas de apoyo\n(vw_citas_agenda,\nvw_historial_completo)" as VistasBD
+    rectangle "6 procedimientos almacenados\n(sp_registrar_cita,\nsp_disponibilidad_profesional,\nsp_historial_mascota,\nsp_vacunas_por_vencer,\nsp_resumen_clinica,\nsp_buscar_mascotas)" as SP
+    rectangle "2 disparadores\n(auditoria_cita,\nvalidacion_atencion)" as Trg
+  }
+}
+
+' Configuracion transversal (no es una capa)
+rectangle "Configuracion transversal\n(settings.py + .env)" as Config <<nota>>
+Config ..> L2 : middlewares, contexto, plantilla
+Config ..> L3 : motor y credenciales
+Config ..> L4 : declaracion de apps
+
+' ------------------------------------------------------- RELACIONES
+' Cliente
+Usuario --> Html : interactua
+Html --> Urls : peticion HTTP (GET/POST)
+Estaticos ..> Html : estilos y scripts servidos localmente
+
+' Presentacion -> Control -> Presentacion
+Views --> Plantillas : render(request, plantilla, contexto)
+Forms --> Plantillas : widgets, valores y errores
+Plantillas --> Html : HTML completo + CSS (respuesta)
+
+' Control -> Modelo -> Datos   (lecturas simples por ORM)
+Views --> Modelos : .objects.filter(...) / get_object_or_404
+Modelos --> ORM : metodos del manager
+ORM --> Tablas : SELECT parametrizado
+
+' Control -> Servicios -> Datos   (reglas de negocio)
+Views --> Servicios : llama la funcion de servicio
+Servicios --> SP : connection.cursor() + SELECT sp_*
+SP --> Tablas : INSERT/SELECT sobre el dominio
+SP --> VistasBD : sp_historial_mascota lee la vista
+VistasBD --> Tablas : SELECT
+Trg --> Tablas : BEFORE/AFTER sobre cita y atencion
+
+' Respuesta de vuelta por la capa de servicios
+SP --> Servicios : SETOF / escalar
+Servicios --> Views : datos ya normalizados
+
+note bottom of L2
+  Control de acceso en 3 niveles:
+  1) @login_required en las 15 vistas
+  2) _requiere(usuario, *roles) en el servidor
+  3) ocultamiento en base.html (visual)
+  El navegador nunca decide permisos.
+end note
+
+note right of DB
+  El rol vetgestion_app no tiene CREATE
+  sobre el esquema: no puede alterar el DDL
+  (bd/04_permisos.sql).
+end note
+
+@enduml

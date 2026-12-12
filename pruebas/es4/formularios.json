@@ -1,0 +1,63 @@
+[
+  {
+    "ruta": "/propietarios/nuevo/",
+    "campos_marcados_obligatorios": 4,
+    "errores_visibles": [
+      "Este campo es obligatorio.",
+      "Este campo es obligatorio.",
+      "Este campo es obligatorio.",
+      "Este campo es obligatorio."
+    ],
+    "aprobado": true
+  },
+  {
+    "ruta": "/mascotas/nueva/",
+    "campos_marcados_obligatorios": 4,
+    "errores_visibles": [
+      "Este campo es obligatorio.",
+      "Este campo es obligatorio.",
+      "Este campo es obligatorio."
+    ],
+    "aprobado": true
+  },
+  {
+    "ruta": "/agenda/nueva/",
+    "campos_marcados_obligatorios": 6,
+    "errores_visibles": [
+      "Este campo es obligatorio.",
+      "Este campo es obligatorio.",
+      "Este campo es obligatorio.",
+      "Este campo es obligatorio."
+    ],
+    "aprobado": true
+  },
+  {
+    "ruta": "/ficha/4/atencion/",
+    "campos_marcados_obligatorios": 3,
+    "errores_visibles": [
+      "Este campo es obligatorio.",
+      "Este campo es obligatorio."
+    ],
+    "aprobado": true
+  },
+  {
+    "ruta": "/ficha/4/vacuna/",
+    "campos_marcados_obligatorios": 3,
+    "errores_visibles": [
+      "Este campo es obligatorio.",
+      "Este campo es obligatorio."
+    ],
+    "aprobado": true
+  },
+  {
+    "ruta": "/usuarios/nuevo/",
+    "campos_marcados_obligatorios": 4,
+    "errores_visibles": [
+      "Este campo es obligatorio.",
+      "Este campo es obligatorio.",
+      "Este campo es obligatorio.",
+      "Este campo es obligatorio."
+    ],
+    "aprobado": true
+  }
+]

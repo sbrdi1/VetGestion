@@ -1,0 +1,115 @@
+﻿{% extends "base.html" %}
+{% block titulo %}Panel general · VetGestión{% endblock %}
+{% block contenido %}
+
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+    <div>
+        <h1 class="h3 mb-1">Panel general</h1>
+        <p class="migas mb-0">Resumen de la actividad de la clínica · {{ hoy_texto }}</p>
+    </div>
+    <a href="{% url 'cita_nueva' %}" class="btn btn-primario">+ Agendar cita</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="tarjeta p-3 h-100">
+            <h6>Mascotas activas</h6>
+            <div class="cifra">{{ resumen.total_mascotas|default:0 }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="tarjeta p-3 h-100">
+            <h6>Propietarios</h6>
+            <div class="cifra">{{ resumen.total_propietarios|default:0 }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="tarjeta p-3 h-100">
+            <h6>Citas del periodo</h6>
+            <div class="cifra">{{ resumen.total_citas|default:0 }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="tarjeta p-3 h-100">
+            <h6>Atenciones registradas</h6>
+            <div class="cifra">{{ resumen.total_atenciones|default:0 }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-7">
+        <div class="tarjeta p-3 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h6 mb-0">Agenda de hoy</h2>
+                <a href="{% url 'agenda' %}" class="btn btn-sm btn-outline-secondary">Ver agenda completa</a>
+            </div>
+            {% if citas_hoy %}
+                {% for cita in citas_hoy %}
+                    <div class="franja-agenda border rounded p-2 mb-2 d-flex flex-wrap justify-content-between gap-2
+                                {% if cita.estado.nombre == 'Atendida' %}atencion{% elif cita.estado.nombre == 'Cancelada' %}cancelada{% endif %}">
+                        <div>
+                            <div class="fw-semibold">{{ cita.hora|time:"H:i" }} · {{ cita.mascota.nombre }}</div>
+                            <div class="small text-secondary">
+                                {{ cita.motivo }} · {{ cita.profesional }}
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge text-bg-{{ cita.estado.color }}">{{ cita.estado.nombre }}</span>
+                            <div class="small text-secondary">{{ cita.mascota.propietario }}</div>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-secondary mb-0">No hay citas programadas para hoy.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        {% if es_veterinario or es_admin %}
+            <div class="tarjeta p-3 mb-3">
+                <h2 class="h6 mb-3">Vacunas próximas a vencer (30 días)</h2>
+                {% if pendientes %}
+                    {% for registro in pendientes %}
+                        <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+                            <div>
+                                <div class="fw-semibold">{{ registro.mascota }} · {{ registro.vacuna }}</div>
+                                <div class="small text-secondary">{{ registro.propietario }} · {{ registro.telefono }}</div>
+                            </div>
+                            <span class="insignia-suave">en {{ registro.dias_restantes }} días</span>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-secondary mb-0">No hay vacunas por vencer en el periodo.</p>
+                {% endif %}
+            </div>
+
+            <div class="tarjeta p-3">
+                <h2 class="h6 mb-3">Últimas atenciones clínicas</h2>
+                {% for atencion in ultimas_atenciones %}
+                    <a class="d-flex justify-content-between border-bottom py-2 text-decoration-none text-reset"
+                       href="{% url 'ficha' atencion.mascota.id %}">
+                        <div>
+                            <div class="fw-semibold">{{ atencion.mascota.nombre }}</div>
+                            <div class="small text-secondary">{{ atencion.diagnostico }}</div>
+                        </div>
+                        <div class="small text-secondary">{{ atencion.fecha|date:"d/m/Y" }}</div>
+                    </a>
+                {% empty %}
+                    <p class="text-secondary mb-0">Aún no hay atenciones registradas.</p>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="tarjeta p-3">
+                <h2 class="h6 mb-3">Agenda de la semana</h2>
+                <p class="text-secondary mb-0">
+                    Su rol no accede a la información clínica de la clínica.
+                    Use el menú <strong>Agenda</strong> para ver y gestionar las citas.
+                </p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

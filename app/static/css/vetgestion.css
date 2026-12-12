@@ -1,0 +1,168 @@
+/* VetGestión · hoja de estilos propia
+   Paleta: azul clínica como color principal, verde para acciones positivas,
+   fondo claro y alto contraste para lectura rápida en recepción. */
+
+:root {
+    --vg-primario: #1e5f8c;
+    --vg-primario-oscuro: #16455f;
+    --vg-acento: #2f9e8f;
+    --vg-fondo: #f4f7fa;
+    --vg-borde: #dde5ec;
+    --vg-texto: #1f2d3a;
+    --vg-texto-suave: #5b6b7b;
+}
+
+body {
+    background-color: var(--vg-fondo);
+    color: var(--vg-texto);
+    font-family: "Segoe UI", Calibri, Arial, sans-serif;
+    font-size: 15px;
+}
+
+.bg-vet {
+    background-color: var(--vg-primario);
+}
+
+.bloque-lateral {
+    background: linear-gradient(180deg, var(--vg-primario) 0%, var(--vg-primario-oscuro) 100%);
+    min-height: 100vh;
+}
+
+.bloque-lateral .nav-link {
+    color: rgba(255, 255, 255, 0.82);
+    border-radius: 0.5rem;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.95rem;
+}
+
+.bloque-lateral .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #fff;
+}
+
+.bloque-lateral .nav-link.activo {
+    background-color: #fff;
+    color: var(--vg-primario);
+    font-weight: 600;
+}
+
+.marca {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.tarjeta {
+    background: #fff;
+    border: 1px solid var(--vg-borde);
+    border-radius: 0.9rem;
+    box-shadow: 0 1px 2px rgba(31, 45, 58, 0.04);
+}
+
+.tarjeta h6 {
+    color: var(--vg-texto-suave);
+    font-size: 0.78rem;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+.cifra {
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--vg-primario);
+}
+
+.migas {
+    font-size: 0.85rem;
+    color: var(--vg-texto-suave);
+}
+
+.tabla td, .tabla th {
+    vertical-align: middle;
+}
+
+.insignia-suave {
+    background-color: #eef4f8;
+    color: var(--vg-primario);
+    font-weight: 600;
+    border-radius: 2rem;
+    padding: 0.25rem 0.7rem;
+    font-size: 0.8rem;
+}
+
+.btn-primario {
+    background-color: var(--vg-primario);
+    border-color: var(--vg-primario);
+    color: #fff;
+}
+
+.btn-primario:hover, .btn-primario:focus {
+    background-color: var(--vg-primario-oscuro);
+    border-color: var(--vg-primario-oscuro);
+    color: #fff;
+}
+
+.btn-acento {
+    background-color: var(--vg-acento);
+    border-color: var(--vg-acento);
+    color: #fff;
+}
+
+.btn-acento:hover, .btn-acento:focus {
+    filter: brightness(0.94);
+    color: #fff;
+}
+
+.franja-agenda {
+    border-left: 4px solid var(--vg-primario);
+}
+
+.franja-agenda.atencion {
+    border-left-color: var(--vg-acento);
+}
+
+.franja-agenda.cancelada {
+    border-left-color: #c1443c;
+    opacity: 0.75;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+.pantalla-acceso {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--vg-primario) 0%, var(--vg-primario-oscuro) 100%);
+}
+
+.tarjeta-acceso {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 1rem;
+    border: none;
+}
+
+.campo-obligatorio::after {
+    content: " *";
+    color: #c1443c;
+}
+
+.lienzo-historial {
+    border-left: 2px solid var(--vg-borde);
+    padding-left: 1rem;
+}
+
+@media (max-width: 767px) {
+    .bloque-lateral {
+        min-height: auto;
+    }
+}

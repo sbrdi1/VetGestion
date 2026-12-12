@@ -1,0 +1,80 @@
+[
+  {
+    "archivo": "informes/Informe_Evaluacion_Sumativa_4_VetGestion.pdf",
+    "paginas": 14,
+    "papel": "carta 612x792 pt",
+    "caracteres_extraidos": 20498,
+    "paginas_sin_texto": [],
+    "indice_con_paginas": true
+  },
+  {
+    "archivo": "docs/pdf/Documentacion_Tecnica_ES4.pdf",
+    "paginas": 7,
+    "papel": "carta 612x792 pt",
+    "caracteres_extraidos": 9560,
+    "paginas_sin_texto": []
+  },
+  {
+    "archivo": "docs/pdf/Guion_Exposicion_ES4.pdf",
+    "paginas": 1,
+    "papel": "carta 612x792 pt",
+    "caracteres_extraidos": 2266,
+    "paginas_sin_texto": []
+  },
+  {
+    "archivo": "docs/pdf/Manual_Instalacion_VPS_ES4.pdf",
+    "paginas": 5,
+    "papel": "carta 612x792 pt",
+    "caracteres_extraidos": 12641,
+    "paginas_sin_texto": []
+  },
+  {
+    "archivo": "docs/pdf/Manual_Usuario_ES4.pdf",
+    "paginas": 4,
+    "papel": "carta 612x792 pt",
+    "caracteres_extraidos": 6915,
+    "paginas_sin_texto": []
+  },
+  {
+    "archivo": "docs/pdf/Matriz_Trazabilidad_ES4.pdf",
+    "paginas": 4,
+    "papel": "carta 612x792 pt",
+    "caracteres_extraidos": 5365,
+    "paginas_sin_texto": []
+  },
+  {
+    "archivo": "docs/pdf/Plan_Mantencion_ES4.pdf",
+    "paginas": 2,
+    "papel": "carta 612x792 pt",
+    "caracteres_extraidos": 4793,
+    "paginas_sin_texto": []
+  },
+  {
+    "archivo": "docs/pdf/Resultados_Pruebas_ES4.pdf",
+    "paginas": 5,
+    "papel": "carta 612x792 pt",
+    "caracteres_extraidos": 11459,
+    "paginas_sin_texto": []
+  },
+  {
+    "estilos_docx": {
+      "I. Introducción": {
+        "puntos": 14.0,
+        "negrita": true
+      },
+      "1. Descripción de la solución": {
+        "puntos": 12.0,
+        "negrita": true
+      },
+      "texto_pdf": {
+        "fuente": "Calibri",
+        "puntos": 11
+      }
+    },
+    "margenes_cm": [
+      2.5,
+      2.5
+    ],
+    "plantilla": "Plantilla_Informe_4.docx"
+  }
+]

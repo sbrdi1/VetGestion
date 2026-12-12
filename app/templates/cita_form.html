@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block titulo %}Agendar cita · VetGestión{% endblock %}
+{% block contenido %}
+
+<div class="mb-4">
+    <p class="migas mb-1"><a href="{% url 'agenda' %}" class="text-decoration-none">Volver a la agenda</a></p>
+    <h1 class="h3 mb-0">{% if editando %}Editar cita{% else %}Agendar nueva cita{% endif %}</h1>
+    {% if profesional %}
+        <p class="migas mb-0 mt-1">Profesional: {{ profesional.nombre }} {{ profesional.apellido }}</p>
+    {% endif %}
+</div>
+
+<div class="row">
+    <div class="col-lg-7">
+        <div class="tarjeta p-4">
+            {% if form.errors %}
+                <div class="alert alert-danger py-2">
+                    Revise los datos ingresados. La cita se registra mediante el procedimiento
+                    almacenado <code>sp_registrar_cita</code>, que valida la disponibilidad del profesional.
+                </div>
+            {% endif %}
+            <form method="post" novalidate>
+                {% csrf_token %}
+                {% include "_formulario.html" %}
+                <div class="d-flex gap-2 mt-4">
+                    <button class="btn btn-primario" type="submit">Confirmar cita</button>
+                    <a class="btn btn-outline-secondary" href="{% url 'agenda' %}">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="tarjeta p-4">
+            <h2 class="h6 mb-3">Cómo se valida la reserva</h2>
+            <ul class="small text-secondary ps-3 mb-0">
+                <li>La duración mínima de una atención es de 10 minutos.</li>
+                <li>La mascota debe existir y estar activa en el sistema.</li>
+                <li>El profesional no puede tener dos citas solapadas en el mismo horario.</li>
+                <li>La cita queda en estado “Agendada” y se registra en la bitácora de auditoría.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

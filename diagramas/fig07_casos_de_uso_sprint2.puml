@@ -1,0 +1,49 @@
+@startuml casos_de_uso_sprint2
+' Figura 7. Casos de uso incluidos en el Sprint 2.
+skinparam shadowing false
+skinparam packageStyle rectangle
+left to right direction
+
+actor "Recepcionista" as Recepcion
+actor "Veterinario" as Veterinario
+actor "Administrador" as Admin
+
+rectangle "VetGestion" {
+  usecase "Agendar cita" as UC8
+  usecase "Confirmar / cancelar cita" as UC9
+  usecase "Registrar atencion clinica" as UC10
+  usecase "Registrar vacuna" as UC11
+  usecase "Controlar vacunas por vencer" as UC12
+  usecase "Consultar reportes" as UC13
+  usecase "Administrar usuarios" as UC14
+  usecase "Auditar movimientos" as UC15
+}
+
+Recepcion --> UC8
+Recepcion --> UC9
+Veterinario --> UC10
+Veterinario --> UC11
+Veterinario --> UC12
+Admin --> UC13
+Admin --> UC14
+Admin --> UC15
+Veterinario --> UC13 : lectura
+
+note bottom of UC8
+  Valida disponibilidad
+  del profesional.
+end note
+note bottom of UC10
+  Solo veterinarios;
+  deja la mascota inactiva
+  si fue euthanasia.
+end note
+note bottom of UC14
+  Alta y baja de usuarios
+  con rol asignado.
+end note
+note bottom of UC15
+  Bitacora alimentada
+  por disparadores.
+end note
+@enduml

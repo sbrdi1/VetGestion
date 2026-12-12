@@ -1,0 +1,58 @@
+{
+  "fecha_utc": "2026-12-12T00:30:03.737652+00:00",
+  "origen": "vetgestion_es4_qa_20261211",
+  "destino_nuevo": "vetgestion_es4_recuperacion_datos_20261211",
+  "tablas_verificadas": 12,
+  "conteos_y_huellas_identicos": true,
+  "tablas": {
+    "atencion": {
+      "filas": 8,
+      "sha256_datos_sinteticos": "63bee0885a5cf6c4b3dd191bb278e6f5d4d27097186c937615d63bb2debad8bf"
+    },
+    "bitacora": {
+      "filas": 23,
+      "sha256_datos_sinteticos": "4a473585f6a640b17e1ed1b20e09a344d6c124b5ef197ca77b1e1bc3066f36f3"
+    },
+    "cita": {
+      "filas": 21,
+      "sha256_datos_sinteticos": "9952bf973a59049eded7319f2059c0742db7bfa3b39e1c15bf8c1c337f9726b8"
+    },
+    "especialidad": {
+      "filas": 4,
+      "sha256_datos_sinteticos": "ff7c6a8f16005474de6e888f28c354ea37984714e148bb35f93f5b0e5c742d11"
+    },
+    "especie": {
+      "filas": 5,
+      "sha256_datos_sinteticos": "0d7b592a2e842ff53378231652526c59e550e1730e12a34019abda476f6face3"
+    },
+    "estado_cita": {
+      "filas": 6,
+      "sha256_datos_sinteticos": "e3def8755a50d889d3d63f8d7e470e86d5dd5595d2d4d5bd7c0030ed0e56eaaf"
+    },
+    "mascota": {
+      "filas": 10,
+      "sha256_datos_sinteticos": "909d4bcbbc4fe49888cd525f7d4bd8f894341eab905b0313702659967cef29e3"
+    },
+    "profesional": {
+      "filas": 4,
+      "sha256_datos_sinteticos": "ff44b76c13e2e306908505ec4b5c38326aef4003514c154f08f0b62dccb28d60"
+    },
+    "propietario": {
+      "filas": 6,
+      "sha256_datos_sinteticos": "cf550132d20fd82a967389da8dbc57d8c958e2d6a81a8a2535db062ba9137b60"
+    },
+    "rol": {
+      "filas": 3,
+      "sha256_datos_sinteticos": "16db095502617128ead52faf33e1859cf2058dc2e52d5474c5847049f9064566"
+    },
+    "usuario": {
+      "filas": 3,
+      "sha256_datos_sinteticos": "23459b43fac9c5201b03bb6da40aa9dd474a86733447bca8b097a9305229763b"
+    },
+    "vacuna": {
+      "filas": 10,
+      "sha256_datos_sinteticos": "afaee95b82e051b04cc5984a999eb3be704a1b0436adef9dd99a3cc5caa880dc"
+    }
+  },
+  "alcance": "Datos sintéticos locales; no corresponde a pacientes reales ni al VPS"
+}

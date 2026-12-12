@@ -1,0 +1,18 @@
+{
+  "fuente": "Informe_Sumativa_1_VetGestion_v2.docx",
+  "sha256": "97c51cee575a4c1b4a99bb78118c1fd1180d9332bab048f8628e67eb19390f97",
+  "historias": 10,
+  "criterios": 30,
+  "criterios_por_historia": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+  ]
+}

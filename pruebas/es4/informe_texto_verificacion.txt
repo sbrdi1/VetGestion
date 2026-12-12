@@ -1,0 +1,463 @@
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+VetGestión 
+Evaluación Sumativa 4 
+Informe final de pruebas y documentación 
+Mantención y preparación para VPS 
+Asignatura: Taller de Diseño y Desarrollo de Soluciones 
+Estudiante: Sebastián Bardi 
+Docente: Patricio Araya 
+Carrera: Analista Programador 
+Evaluación: Sumativa 4 
+Fecha de entrega: 12/12/2026 
+
+ 
+VetGestión · Sebastián Bardi · ES4 | 2 
+ 
+Contenido 
+I. Introducción ................................................................................................................................................ 3 
+II. Objetivo ...................................................................................................................................................... 3 
+Objetivo general ......................................................................................................................................... 3 
+Objetivos específicos .................................................................................................................................. 3 
+III. Desarrollo .................................................................................................................................................. 3 
+1. Descripción de la solución ...................................................................................................................... 3 
+2. Implementación del plan de pruebas ..................................................................................................... 4 
+3. Pruebas funcionales ............................................................................................................................... 4 
+4. Pruebas integrales .................................................................................................................................. 5 
+5. Pruebas de sistema................................................................................................................................. 5 
+6. Resultados obtenidos ............................................................................................................................. 6 
+7. Documentación técnica .......................................................................................................................... 7 
+8. Manual de instalación ............................................................................................................................ 7 
+9. Manual de usuario .................................................................................................................................. 7 
+10. Plan de mantención .............................................................................................................................. 8 
+11. Preparación del despliegue en VPS ...................................................................................................... 8 
+12. Cumplimiento de los criterios de evaluación ....................................................................................... 9 
+IV. Conclusiones ............................................................................................................................................. 9 
+V. Referencias bibliográficas .......................................................................................................................... 9 
+VI. Anexos .....................................................................................................................................................10 
+Anexo A. Trazabilidad de historias y criterios ..........................................................................................10 
+Anexo B. Diagrama de clases actualizado ................................................................................................12 
+Anexo C. Inventario de evidencias y entrega ...........................................................................................13 
+Anexo D. Actividades pendientes de evidencia externa ..........................................................................14 
+ 
+ 
+
+ 
+VetGestión · Sebastián Bardi · ES4 | 3 
+ 
+I. Introducción 
+VetGestión es una solución web para la Clínica Veterinaria 5 de Abril que organiza propietarios, mascotas, 
+agenda y antecedentes clínicos. Esta evaluación final integra el trabajo de las etapas anteriores y lo somete 
+a verificación técnica, manteniendo su arquitectura de cinco capas, MVT y base PostgreSQL. El problema 
+de origen —información dispersa en cuadernos y planillas— se aborda mediante registros relacionados y 
+acceso por roles. 
+El cierre se centra en comprobar comportamientos observables y entregar evidencias reproducibles. Se 
+recupera el plan previo de diez historias y treinta criterios, se corrigen brechas de validación, agenda y 
+cuentas y se amplía la suite de 102 a 129 pruebas. La documentación distingue la verificación local de las 
+tareas que requieren infraestructura externa. El despliegue definitivo será realizado por Cris y no se declara 
+efectuado en este informe. 
+La auditoría reveló que aprobar las pruebas disponibles no bastaba para demostrar todos los criterios: el 
+algoritmo de RUT y la navegación a una cita futura tenían aserciones insuficientes. Por ello se incorporaron 
+casos negativos, límites y comprobaciones de integración. La revisión incluye una instalación vacía, 
+restauración en otra base y observación del navegador con capturas reales. Los resultados se exponen 
+junto con sus límites y el mantenimiento propuesto. 
+II. Objetivo 
+Objetivo general 
+Finalizar y verificar VetGestión para la Sumativa 4, documentar su uso y mantención y preparar un paquete 
+de despliegue reproducible para Ubuntu, PostgreSQL/Neon, Gunicorn, Nginx y systemd, sin modificar 
+datos operacionales ni atribuir resultados no comprobados. 
+Objetivos específicos 
+Corregir las brechas pendientes de las evaluaciones anteriores conservando la solución existente. 
+Ejecutar pruebas funcionales, integrales, de sistema, seguridad, autorización y base de datos con 
+aislamiento. 
+Relacionar cada historia y criterio con una prueba o evidencia real. 
+Entregar documentación técnica, clases y diagramas, manuales de instalación/usuario y plan de 
+mantención. 
+Preparar scripts de despliegue, respaldo y actualización, e identificar las tareas que debe ejecutar Cris. 
+Presentar resultados verificables mediante informe, capturas y un guion de exposición. 
+III. Desarrollo 
+1. Descripción de la solución 
+VetGestión conserva Python/Django 5.2.17, PostgreSQL, Bootstrap local y autenticación por roles. 
+Recepción registra propietarios/mascotas y gestiona agenda; veterinario agrega historial, atenciones y 
+vacunas; administrador consulta reportes, crea cuentas y revisa auditoría. Ninguna vista ofrece borrado 
+de registros. Las cinco capas separan presentación, control, servicios, modelo/persistencia y motor de 
+datos. La autorización se centraliza en permisos.py. 
+
+ 
+VetGestión · Sebastián Bardi · ES4 | 4 
+ 
+2. Implementación del plan de pruebas 
+Se recuperó el plan anterior sin reemplazar sus 10 historias ni 30 criterios. La suite inicial ejecutó 102 casos 
+correctamente; la ampliación agregó 27 regresiones. Una corrida intermedia detectó un error en la 
+validación de usuario duplicado; se corrigió y repitió la suite. La evidencia histórica de 46 pruebas se 
+conserva y no se confunde con la ejecución ES4. 
+Base / entorno 
+Uso 
+test_vetgestion_es4_20261211 
+Suite aislada; transacciones y eliminación solo de 
+test_ 
+template_vetgestion_es4_20261211 
+Esquema y datos sintéticos desde repositorio 
+vetgestion_es4_qa_20261211 
+Navegador, independiente de plantilla y operación 
+Windows / Python 3.12.10 / PostgreSQL 17.11 
+Entorno observado; Ubuntu es referencia pendiente 
+ 
+3. Pruebas funcionales 
+Se comprobaron acceso y salida de sesión, formularios obligatorios, correo/teléfono, módulo 11 para RUT, 
+alta/edición de propietarios y mascotas, búsqueda por distintos criterios, cita futura visible, 
+reagendamiento y cancelación confirmada. En la ficha se verificaron diagnóstico/fecha, vínculo de mascota 
+y profesional, historial y vacunas. RF02 se completó con alta administrativa, contraseñas validadas, hash y 
+perfil profesional automático. 
+ 
+
+ 
+VetGestión · Sebastián Bardi · ES4 | 5 
+ 
+Evidencia real local: cita futura visible. Datos sintéticos. 
+4. Pruebas integrales 
+La suite utiliza PostgreSQL real, ORM, funciones SQL y disparadores. Los casos comprueban horarios 
+solapados/contiguos, disponibilidad, historial consolidado, límites de alerta 0/30/31 días y totales de un 
+período inclusivo con datos controlados. La edición de mascota conserva sus atenciones y vacunas. La 
+creación de citas se audita con usuario transaccional y las denegaciones de acceso generan registro sin 
+credenciales. 
+ 
+Evidencia real local: confirmar cancelacion. Datos sintéticos. 
+5. Pruebas de sistema 
+Chromium recorrió 31 pantallas/rol con respuesta 200 y 40 comprobaciones responsivas a 360, 390, 768 
+y 1440 px. El recorrido final no tuvo errores de consola, excepciones ni solicitudes fallidas. Se probó 
+login/logout en los tres perfiles, enlace clínico ausente para recepción y cancelación con ambas decisiones. 
+Se observaron errores y campos obligatorios en seis formularios. La suite verifica además 302/403/404 
+esperados, CSRF y aislamiento de datos clínicos. 
+
+ 
+VetGestión · Sebastián Bardi · ES4 | 6 
+ 
+ 
+Evidencia real local: recepcion sin ficha. Datos sintéticos. 
+6. Resultados obtenidos 
+La ejecución final registró 129 pruebas ejecutadas, 129 aprobadas, cero fallos, cero errores y cero omitidas, 
+en 158.914 segundos. El comando, inventario y fecha UTC 2026-12-12T00:18:39.349884+00:00 constan 
+en final.json y final.txt. No se calculó cobertura de líneas. La búsqueda local con tres sesiones concurrentes 
+produjo 60 observaciones bajo tres segundos; no se extrapola a capacidad productiva. 
+Archivo 
+Pruebas 
+test_es4.py 
+27 
+test_seguridad.py 
+55 
+test_servicios.py 
+20 
+test_vistas.py 
+27 
+TOTAL 
+129 
+ 
+Rol 
+Mediana (ms) 
+p95 (ms) 
+Máximo (ms) 
+admin 
+184.5 
+285.4 
+305.2 
+
+ 
+VetGestión · Sebastián Bardi · ES4 | 7 
+ 
+recepcion 
+181.9 
+241.4 
+273.2 
+veterinario 
+187.5 
+236.5 
+313.1 
+ 
+Las correcciones incluyen módulo 11, fecha de agenda conservada, confirmación de cancelación, alta de 
+cuentas, filtrado coherente de reportes, protección de reinicialización, permisos M2M, mensajes SQL 
+genéricos, privacidad de bitácora y eliminación del error de favicon. El detalle de causa/evidencia y salidas 
+intermedias se conserva en el cierre técnico. 
+7. Documentación técnica 
+El inventario técnico se generó desde los doce modelos reales y documenta campos, relaciones, servicios, 
+formularios y permisos. Usuario hereda AbstractUser; Profesional se vincula por OneToOne, no por 
+herencia. La inicialización crea el esquema SQL, registra la migración inicial y agrega las relaciones internas 
+que fake-initial omitía. No hay migraciones nuevas pendientes según el control ejecutado. Las láminas de 
+clases y el PlantUML completo acompañan la documentación PDF. 
+8. Manual de instalación 
+El manual anexo describe 17 pasos: VPS, dependencias, transferencia, venv, PostgreSQL/Neon, entorno, 
+esquema/migraciones, estáticos, Gunicorn, systemd, Nginx, DNS, Certbot, verificación, logs, respaldos y 
+actualización. Se instaló realmente una base productiva vacía con catálogos, sin cuentas demo, y se 
+restauró un dump en otra base local nueva. La inicialización rechaza bases con tablas. Los scripts no 
+reinicializan ni borran datos en actualizaciones. 
+9. Manual de usuario 
+El manual explica navegación por rol, registro/búsqueda/edición, citas, ficha, atención, vacunas, reportes, 
+usuarios y bitácora. Se corrigieron afirmaciones anteriores sobre exportación Excel, laboratorio, 
+esterilización, período por defecto y mínimo de búsqueda. El operador ve los campos reales, mensajes de 
+error y confirmación en servidor. El administrador crea usuarios desde la interfaz y no puede desactivar o 
+cambiar su propia cuenta. 
+
+ 
+VetGestión · Sebastián Bardi · ES4 | 8 
+ 
+ 
+Evidencia real local: admin 09 usuarios nuevo. Datos sintéticos. 
+10. Plan de mantención 
+Se proponen mantenciones correctiva, preventiva, adaptativa y perfectiva, con responsables, 
+periodicidad, objetivos y evidencia. El protocolo de modificación exige ID, pasos, impacto, criterios de 
+aceptación, estimación, versión, respaldo y validación del solicitante. Los respaldos se programan 
+diariamente, con copia externa y simulacro mensual. RPO 24 horas y RTO 4 horas son metas pendientes 
+de medición en el VPS, no logros declarados. 
+Tipo 
+Actividades y control 
+Correctivo 
+Reproducir, regresión, arreglo, verificación, 
+respaldo y cierre 
+Preventivo 
+Logs/espacio/TLS, backup diario, restauración 
+mensual y revisión de cuentas 
+Adaptativo 
+Staging ante cambios de SO, motor, Python, Neon o 
+dominio 
+Perfectivo 
+Medir beneficio y priorizar mejoras de 
+uso/rendimiento con la clínica 
+ 
+11. Preparación del despliegue en VPS 
+
+ 
+VetGestión · Sebastián Bardi · ES4 | 9 
+ 
+La carpeta deploy contiene configuración de producción y scripts para Cris. Django permite TLS PostgreSQL 
+y pooling Neon; Gunicorn escucha solo en loopback y Nginx sustituye el encabezado de esquema HTTPS. 
+systemd aplica usuario dedicado, reinicio automático y logs a journal. Certbot, DNS, firewall, restauración 
+y servicio público deben ejecutarse/verificarse en Ubuntu. El check --deploy pasó sin avisos en una 
+configuración de referencia; las opciones de HSTS de subdominios/preload requieren una decisión 
+explícita antes de activarse. 
+12. Cumplimiento de los criterios de evaluación 
+La correspondencia siguiente utiliza los cinco indicadores proporcionados para ES4 y los objetivos de la 
+plantilla oficial disponible. No existe en el repositorio una rúbrica adicional que permita asignar puntajes 
+o garantizar una calificación. La exposición se deja preparada con un guion y evidencias, pero no se declara 
+realizada ni aceptada por la clienta. 
+Indicador 
+Entregable/evidencia 
+2.1.5 
+Plan ejecutado, 129/129, matriz y capturas 
+2.1.6 
+Técnica, clases, diagramas y manuales 
+2.1.7 
+Cuatro tipos de mantención y protocolo de cambios 
+2.1.8 
+Informe final y guion de exposición; presentación 
+pendiente 
+2.1.9 
+Datos, variables, 10 HU/30 CA y límites explícitos 
+ 
+IV. Conclusiones 
+VetGestión conserva la solución de las evaluaciones anteriores y dispone de una verificación técnica más 
+exigente: 129 pruebas aprobadas, trazabilidad de diez historias y treinta criterios, recorrido real por roles, 
+documentación de instalación y uso y una recuperación local comprobada. El trabajo demuestra que una 
+suite aprobada necesita aserciones independientes y evidencia de interfaz para sostener una conclusión 
+de calidad. 
+La preparación de producción añade una frontera operativa clara: el código y los procedimientos están 
+entregados, mientras que VPS, Neon, DNS, certificados y aceptación del cliente requieren ejecución y 
+evidencia posterior. La validación local no se presenta como una certificación de infraestructura ni de 
+capacidad. El informe mantiene visibles las limitaciones y las acciones propuestas de mantención. 
+La integridad de agenda se reforzó con una migración y trigger para edición, reactivación y reservas 
+simultáneas: dos conexiones reales produjeron una confirmación y un rechazo, sin doble reserva. Su 
+alcance sigue siendo el escenario local medido. Como límite académico, la exposición y aceptación formal 
+siguen pendientes. El siguiente paso es que Cris complete el checklist de producción y que el estudiante 
+presente las evidencias y recoja la retroalimentación del docente y de la clínica. 
+V. Referencias bibliográficas 
+Django Software Foundation. (s. f.). Django 5.2 documentation: Testing in Django. Recuperado de 
+https://docs.djangoproject.com/en/5.2/topics/testing/ 
+
+ 
+VetGestión · Sebastián Bardi · ES4 | 10 
+ 
+Django 
+Software 
+Foundation. 
+(s. 
+f.). 
+Deployment 
+checklist. 
+Recuperado 
+de 
+https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/ 
+The PostgreSQL Global Development Group. (s. f.). PostgreSQL 17 documentation: Backup and restore. 
+Recuperado de https://www.postgresql.org/docs/17/backup.html 
+Gunicorn Developers. (s. f.). Gunicorn documentation: Deploying Gunicorn. Recuperado de 
+https://docs.gunicorn.org/en/stable/deploy.html 
+NGINX. 
+(s. 
+f.). 
+Module 
+ngx_http_proxy_module. 
+Recuperado 
+de 
+https://nginx.org/en/docs/http/ngx_http_proxy_module.html 
+Electronic Frontier Foundation. (s. f.). Certbot documentation. Recuperado de https://eff-
+certbot.readthedocs.io/ 
+Neon. (s. f.). Connect from any application. Recuperado de https://neon.com/docs/connect/connect-
+from-any-app 
+INACAP. (s. f.). Plantilla Informe 4 [Plantilla institucional proporcionada en el proyecto]. 
+Bardi, S. (2026). VetGestión: plan de pruebas y entregas previas [Documentación del proyecto]. 
+VI. Anexos 
+Anexo A. Trazabilidad de historias y criterios 
+La siguiente tabla resume el resultado técnico local. Los nombres de métodos completos, alcance y 
+archivos de evidencia están en 11_trazabilidad_es4.md. No reemplaza una aceptación firmada. 
+Criterio 
+Condición 
+Resultado 
+HU01-CA1 
+Rechaza credenciales incorrectas Verificado local 
+HU01-CA2 
+Usuario válido accede al panel 
+Verificado local 
+HU01-CA3 
+Logout bloquea pantallas privadas Verificado local 
+HU02-CA1 
+Nombre y teléfono obligatorios 
+Verificado local 
+HU02-CA2 
+Formato de correo y teléfono 
+Verificado local 
+
+ 
+VetGestión · Sebastián Bardi · ES4 | 11 
+ 
+HU02-CA3 
+Consultar y actualizar propietario Verificado local 
+HU03-CA1 
+Propietario existente 
+Verificado local 
+HU03-CA2 
+Nombre, especie y propietario 
+obligatorios 
+Verificado local 
+HU03-CA3 
+Editar sin perder historial 
+Verificado local 
+HU04-CA1 
+Buscar por nombre, propietario o 
+microchip 
+Verificado local 
+HU04-CA2 
+Respuesta en máximo tres 
+segundos 
+Verificado local 
+HU04-CA3 
+Abrir ficha desde resultado 
+Verificado local 
+HU05-CA1 
+Mascota, profesional, fecha, hora 
+y motivo 
+Verificado local 
+HU05-CA2 
+Evita horarios solapados 
+Verificado local 
+HU05-CA3 
+Cita futura visible al guardar 
+Verificado local 
+HU06-CA1 
+Reagendar a un bloque libre 
+Verificado local 
+HU06-CA2 
+Confirmación antes de cancelar 
+Verificado local 
+HU06-CA3 
+Nuevo estado visible en agenda 
+Verificado local 
+HU07-CA1 
+Historial desde atención más 
+reciente 
+Verificado local 
+HU07-CA2 
+Diagnóstico y fecha obligatorios 
+Verificado local 
+HU07-CA3 
+Vínculo a mascota y profesional 
+Verificado local 
+HU08-CA1 
+Vacuna, aplicación y próxima dosis Verificado local 
+HU08-CA2 
+Vacuna concreta visible en ficha 
+Verificado local 
+HU08-CA3 
+Alertas en límites 0, 30 y 31 días 
+Verificado local 
+HU09-CA1 
+Filtrar período inclusivo 
+Verificado local 
+HU09-CA2 
+Totales de mascotas y atenciones Verificado local 
+HU09-CA3 
+Reportes solo con permiso 
+Verificado local 
+HU10-CA1 
+Funciones principales desde 360 
+px 
+Verificado local 
+HU10-CA2 
+Obligatorios y errores visibles 
+Verificado local 
+HU10-CA3 
+Menús, botones y colores 
+consistentes 
+Verificado local 
+ 
+
+ 
+VetGestión · Sebastián Bardi · ES4 | 12 
+ 
+Anexo B. Diagrama de clases actualizado 
+ 
+Modelo administrativo y relaciones, generado desde las clases actuales. 
+ 
+
+ 
+VetGestión · Sebastián Bardi · ES4 | 13 
+ 
+ 
+Modelo clínico; el PlantUML completo incluye multiplicidades y todos los campos. 
+Anexo C. Inventario de evidencias y entrega 
+Ubicación 
+Contenido 
+pruebas/es4/final.txt y .json 
+Salida real, inventario, fecha y comando 
+pruebas/es4/baseline.txt 
+102 casos de línea base 
+pruebas/es4/navegador.json 
+Pantallas, consola/red, anchos y latencias 
+pruebas/es4/formularios.json 
+Errores y marcas obligatorias observadas 
+pruebas/es4/instalacion_restauracion.json 
+Instalación sin demo y restauración local 
+
+ 
+VetGestión · Sebastián Bardi · ES4 | 14 
+ 
+pruebas/es4/configuracion.json 
+check, migraciones, estáticos, backup y Bash 
+deploy/ 
+Guía de 17 pasos, ejemplos y scripts para Cris 
+docs/pdf/ 
+Manuales, técnica, mantención, resultados y 
+exposición 
+dist/ 
+ZIP académica, ZIP VPS y manifiestos SHA-256 
+ 
+Anexo D. Actividades pendientes de evidencia externa 
+Cris: URL HTTPS, servicio Linux, DNS, certificados/renovación, Neon si corresponde, privilegios de 
+ejecución, backup programado, copia externa y simulacro. Estudiante: exposición, retroalimentación 
+docente y aceptación de la clínica. Capacidad: repetir mediciones con carga y volumen representativos del 
+VPS. Ninguno de estos puntos se marca como completado sin evidencia. 

@@ -1,0 +1,49 @@
+@startuml almacenamiento_cloud
+' Fase 3 · Almacenamiento cloud propuesto para VetGestión
+' Fuente PlantUML equivalente a diagramas/almacenamiento_cloud.png
+skinparam shadowing false
+skinparam linetype polyline
+skinparam nodesep 55
+skinparam ranksep 70
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam actorBorderColor #37474F
+skinparam nodeBorderColor #37474F
+skinparam nodeBackgroundColor #ECEFF1
+skinparam rectangleBorderColor #2E7D32
+skinparam rectangleBackgroundColor #E8F5E9
+skinparam databaseBorderColor #1565C0
+skinparam databaseBackgroundColor #E3F2FD
+skinparam noteBorderColor #8D6E63
+skinparam noteBackgroundColor #FFF8E1
+
+title Almacenamiento cloud propuesto - VetGestión (Fase 3)
+
+actor "Usuario clínico" as Usuario
+node "Equipo de la clínica\nNavegador web" as Navegador
+node "Servidor de aplicación\nDjango 5.2 + psycopg 3\n127.0.0.1:8001" as App
+
+rectangle "Neon · AWS São Paulo (aws-sa-east-1)" as Neon {
+  rectangle "Connection pooler\nPgBouncer · transaction mode" as Pooler
+  database "PostgreSQL 17\nBase vetgestion\n12 tablas · 2 vistas\n6 funciones · 2 disparadores\nrol vetgestion_app" as DB
+  database "Rama de pruebas\n(no creada en Fase 3)" as Rama
+}
+
+node "Respaldo externo\npg_dump diario\nfuera de Neon" as Respaldo
+
+Usuario --> Navegador : utiliza
+Navegador --> App : HTTP local
+App --> Pooler : TLS 1.2/1.3\nsslmode=require
+Pooler --> DB : pool de conexiones
+App ..> DB : conexión directa\nmigraciones / pg_dump
+DB ..> Rama : clon lógico
+DB --> Respaldo : pg_dump -Fc
+
+legend bottom
+  **Alcance de la Fase 3:** solo documentación. No se creó la cuenta,
+  no se migraron datos y no se modificó settings.py.
+  **Neon Free:** 1 GB de almacenamiento y 100 CU-horas/mes; scale-to-zero
+  a los 5 min; sin SLA. **RPO/RTO:** pendientes de confirmación.
+endlegend
+
+@enduml

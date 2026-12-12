@@ -1,0 +1,35 @@
+@startuml despliegue
+' Figura 4. Diagrama de despliegue propuesto.
+skinparam shadowing false
+skinparam linetype ortho
+skinparam nodeBorderColor #263238
+skinparam databaseBorderColor #4A148C
+skinparam rectangleBorderColor #1B5E20
+skinparam rectangleBackgroundColor #F1F8E9
+
+node "Equipo del usuario\n(Chrome o Edge)" as Cliente {
+  agent "Navegador" as Browser
+}
+
+node "Equipo desarrollador\n(Windows 11)" as Dev {
+  node "IntelliJ IDEA / VS Code\n(Servidor de desarrollo)" as IDE {
+    artifact "VetGestion\n(python manage.py runserver)" as App
+  }
+}
+
+node "Servidor de aplicaciones\n(Render / Railway / VPS)" as Server {
+  artifact "Gunicorn + whitenoise\nVetGestion" as Prod
+}
+
+node "Servicio de base de datos\n(Supabase o Neon)" as DBNode {
+  database "PostgreSQL 17 gestionado" as DB
+}
+
+folder "Estatico\n(capturas, diagramas)" as Estaticos
+
+Browser --> App : HTTP en 127.0.0.1:8000
+App --> DB : psycopg por TCP 5433
+Browser --> Prod : HTTPS
+Prod --> DB : psycopg por TLS
+Estaticos ..> Browser : imagenes del informe
+@enduml
